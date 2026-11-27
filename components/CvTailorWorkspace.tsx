@@ -371,11 +371,11 @@ export function CvTailorWorkspace() {
     <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
       <SiteHeader />
 
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-7xl space-y-6 px-3.5 py-5 sm:space-y-8 sm:px-6 sm:py-8">
         {/* Başlık ve Kurulum Formu */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+          className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 pb-4 dark:border-zinc-800">
             <div>
@@ -457,7 +457,7 @@ export function CvTailorWorkspace() {
             </div>
 
             <div className="flex flex-col gap-2 lg:col-span-7">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="tailor-job-description"
                   className="text-sm font-medium text-zinc-800 dark:text-zinc-200"
@@ -565,18 +565,18 @@ export function CvTailorWorkspace() {
             </div>
           )}
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+          <div className="mt-5 flex flex-col-reverse gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between dark:border-zinc-800">
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
               AI mevcut deneyimlerinizi silmez; olmayan metrikleri <code className="font-mono">[%X]</code>{' '}
               yer tutucusuyla işaretler.
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
               <button
                 type="button"
                 disabled={tailoring}
                 onClick={handleReset}
-                className="rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Temizle
               </button>
@@ -584,7 +584,7 @@ export function CvTailorWorkspace() {
               <button
                 type="submit"
                 disabled={!canGenerate}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
               >
                 {tailoring && (
                   <span
@@ -606,7 +606,7 @@ export function CvTailorWorkspace() {
         {tailorResult && cv && liveDeterministic && (
           <div ref={studioRef} className="space-y-6 scroll-mt-20">
             {/* Üst Canlı Etki & Dışa Aktarma Çubuğu */}
-            <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <section className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-5 dark:border-zinc-800 dark:bg-zinc-900">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 {/* Önce -> Şimdi ATS Skoru */}
                 <div className="space-y-3">
@@ -671,42 +671,42 @@ export function CvTailorWorkspace() {
                 </div>
 
                 {/* Dışa Aktarma Butonları */}
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2.5">
                   <button
                     type="button"
                     onClick={handlePdfClick}
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
+                    className="col-span-2 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 sm:col-span-1"
                   >
                     <span>ATS Uyumlu PDF İndir</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => downloadMarkdownFile(cv)}
-                    className="rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                    className="min-h-[38px] rounded-xl border border-zinc-300 bg-white px-3 py-2 text-center text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 sm:px-3.5 sm:py-2.5 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                   >
-                    Markdown (.md) İndir
+                    Markdown (.md)
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleCopyPlainText()}
-                    className="rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                    className="min-h-[38px] rounded-xl border border-zinc-300 bg-white px-3 py-2 text-center text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 sm:px-3.5 sm:py-2.5 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                   >
-                    {copiedPlainText ? 'Kopyalandı ✓' : 'Düz Metin Kopyala'}
+                    {copiedPlainText ? 'Kopyalandı ✓' : 'Metni Kopyala'}
                   </button>
                   <button
                     type="button"
                     onClick={handleOpenInCoverLetter}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-amber-700"
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-3 py-2 text-center text-xs font-semibold text-white shadow-xs transition-colors hover:bg-amber-700 sm:px-3.5 sm:py-2.5"
                   >
-                    <span>Bu CV ile Ön Yazı Oluştur</span>
+                    <span>Ön Yazı Oluştur</span>
                     <span aria-hidden="true">→</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleOpenInInterviewPrep}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3.5 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-violet-700"
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl bg-violet-600 px-3 py-2 text-center text-xs font-semibold text-white shadow-xs transition-colors hover:bg-violet-700 sm:px-3.5 sm:py-2.5"
                   >
-                    <span>Mülakat Simülatörü</span>
+                    <span>Mülakat Provası</span>
                     <span aria-hidden="true">→</span>
                   </button>
                 </div>
@@ -837,12 +837,12 @@ export function CvTailorWorkspace() {
                       }
                     }}
                     placeholder="Listede olmayan başka bir yetkinliğiniz varsa ekleyin..."
-                    className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                    className="min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
                   />
                   <button
                     type="button"
                     onClick={handleAddCustomSkill}
-                    className="rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                    className="min-h-[38px] shrink-0 rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
                   >
                     + Ekle
                   </button>
@@ -856,23 +856,23 @@ export function CvTailorWorkspace() {
                 <button
                   type="button"
                   onClick={() => setShowChangeNotes((prev) => !prev)}
-                  className="flex w-full items-center justify-between px-5 py-3.5 text-left"
+                  className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-3.5 text-left sm:px-5"
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
                       {tailorResult.changeNotes.length} Değişiklik Notu
                     </span>
-                    <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <span className="text-xs font-semibold text-zinc-900 sm:text-sm dark:text-zinc-100">
                       AI Uyarlama Özeti ({tailorResult.meta.model} · {tailorResult.meta.latencyMs} ms)
                     </span>
                   </div>
-                  <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                  <span className="shrink-0 text-xs font-medium text-indigo-600 dark:text-indigo-400">
                     {showChangeNotes ? 'Gizle ▲' : 'Detayları Gör ▼'}
                   </span>
                 </button>
 
                 {showChangeNotes && (
-                  <div className="grid gap-3 border-t border-zinc-100 p-5 md:grid-cols-2 dark:border-zinc-800">
+                  <div className="grid gap-3 border-t border-zinc-100 p-4 sm:p-5 md:grid-cols-2 dark:border-zinc-800">
                     {tailorResult.changeNotes.map((note, idx) => (
                       <div
                         key={`note-${idx}`}
@@ -894,14 +894,14 @@ export function CvTailorWorkspace() {
               </section>
             )}
 
-            {/* Mobil Editör / Önizleme Sekmesi */}
-            <div className="flex gap-2 lg:hidden">
+            {/* Yapışkan Mobil Editör / Önizleme Sekmesi */}
+            <div className="sticky top-[57px] z-20 -mx-3.5 flex gap-2 border-b border-zinc-200/80 bg-zinc-50/95 px-3.5 py-2 backdrop-blur-sm lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95">
               <button
                 type="button"
                 onClick={() => setMobilePane('editor')}
-                className={`flex-1 rounded-xl py-2.5 text-xs font-semibold ${
+                className={`min-h-[40px] flex-1 rounded-xl py-2 text-xs font-semibold transition-colors ${
                   mobilePane === 'editor'
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-indigo-600 text-white shadow-xs'
                     : 'border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
                 }`}
               >
@@ -910,9 +910,9 @@ export function CvTailorWorkspace() {
               <button
                 type="button"
                 onClick={() => setMobilePane('preview')}
-                className={`flex-1 rounded-xl py-2.5 text-xs font-semibold ${
+                className={`min-h-[40px] flex-1 rounded-xl py-2 text-xs font-semibold transition-colors ${
                   mobilePane === 'preview'
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-indigo-600 text-white shadow-xs'
                     : 'border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
                 }`}
               >

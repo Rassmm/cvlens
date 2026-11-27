@@ -229,7 +229,7 @@ export function InterviewSessionStudio({
   return (
     <div className="space-y-6">
       {/* Üst Özet, İlerleme ve Dışa Aktarma Çubuğu */}
-      <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-5 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-3xl space-y-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -270,12 +270,12 @@ export function InterviewSessionStudio({
             )}
           </div>
 
-          <div className="flex flex-col items-start gap-3 lg:items-end">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-col items-stretch gap-3 lg:w-auto lg:items-end">
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
               <button
                 type="button"
                 onClick={handlePdfClick}
-                className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-violet-700"
+                className="col-span-2 inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-violet-700 sm:col-span-1"
               >
                 <span>A4 Hazırlık PDF İndir</span>
               </button>
@@ -288,24 +288,24 @@ export function InterviewSessionStudio({
                     evaluationsByQuestionId,
                   )
                 }
-                className="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                className="min-h-[38px] rounded-xl border border-zinc-300 bg-white px-3 py-2 text-center text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
               >
-                Markdown (.md) İndir
+                Markdown (.md)
               </button>
               <button
                 type="button"
                 onClick={() => void handleCopyPlainText()}
-                className="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                className="min-h-[38px] rounded-xl border border-zinc-300 bg-white px-3 py-2 text-center text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
               >
                 {copiedPlainText ? 'Kopyalandı ✓' : 'Metni Kopyala'}
               </button>
             </div>
 
-            <div className="inline-flex rounded-xl border border-zinc-200 bg-zinc-50 p-1 text-xs dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="grid w-full grid-cols-2 rounded-xl border border-zinc-200 bg-zinc-50 p-1 text-xs lg:inline-flex lg:w-auto dark:border-zinc-800 dark:bg-zinc-950">
               <button
                 type="button"
                 onClick={() => setViewMode('simulation')}
-                className={`rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+                className={`min-h-[36px] rounded-lg px-3 py-1.5 font-semibold transition-colors ${
                   viewMode === 'simulation'
                     ? 'bg-violet-600 text-white shadow-xs'
                     : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
@@ -316,13 +316,13 @@ export function InterviewSessionStudio({
               <button
                 type="button"
                 onClick={() => setViewMode('guide')}
-                className={`rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+                className={`min-h-[36px] rounded-lg px-3 py-1.5 font-semibold transition-colors ${
                   viewMode === 'guide'
                     ? 'bg-violet-600 text-white shadow-xs'
                     : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                 }`}
               >
-                Tüm Sorular &amp; Çalışma Rehberi
+                Çalışma Rehberi
               </button>
             </div>
           </div>
@@ -367,9 +367,50 @@ export function InterviewSessionStudio({
 
       {/* Mod 1: Canlı Simülasyon */}
       {viewMode === 'simulation' && activeQuestion && (
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-          {/* Soru Listesi */}
-          <aside className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm lg:col-span-4 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
+          {/* Mobil Yatay Soru Şeridi */}
+          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 lg:hidden">
+            {session.questions.map((q, idx) => {
+              const isSelected = idx === safeIdx;
+              const evalItem = evaluationsByQuestionId[q.id];
+              const hasDraft = Boolean(answersByQuestionId[q.id]?.trim());
+              return (
+                <button
+                  key={`mob-q-${q.id}`}
+                  type="button"
+                  onClick={() => handleSelectQuestion(idx)}
+                  className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                    isSelected
+                      ? 'border-violet-600 bg-violet-600 text-white shadow-xs'
+                      : 'border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
+                  }`}
+                >
+                  <span>Soru {idx + 1}</span>
+                  {evalItem ? (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                        isSelected
+                          ? 'bg-white/20 text-white'
+                          : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                      }`}
+                    >
+                      {evalItem.score}p
+                    </span>
+                  ) : hasDraft ? (
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        isSelected ? 'bg-amber-300' : 'bg-amber-500'
+                      }`}
+                      aria-label="Taslak"
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Masaüstü Soru Listesi */}
+          <aside className="hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm lg:col-span-4 lg:block dark:border-zinc-800 dark:bg-zinc-900">
             <h2 className="mb-3 text-xs font-bold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
               Mülakat Akışı ({session.questions.length} Soru)
             </h2>
@@ -415,7 +456,7 @@ export function InterviewSessionStudio({
           </aside>
 
           {/* Aktif Soru ve Cevap Alanı */}
-          <section className="space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm lg:col-span-8 dark:border-zinc-800 dark:bg-zinc-900">
+          <section className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:space-y-5 sm:p-6 lg:col-span-8 dark:border-zinc-800 dark:bg-zinc-900">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-4 dark:border-zinc-800">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-bold uppercase tracking-wide text-violet-700 dark:text-violet-300">
@@ -456,7 +497,7 @@ export function InterviewSessionStudio({
               </div>
             </div>
 
-            <h3 className="text-lg font-bold leading-snug text-zinc-900 dark:text-zinc-50">
+            <h3 className="text-base font-bold leading-snug text-zinc-900 sm:text-lg dark:text-zinc-50">
               {activeQuestion.question}
             </h3>
 
@@ -545,11 +586,11 @@ export function InterviewSessionStudio({
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
               <button
                 type="button"
                 onClick={() => setShowOutline((prev) => !prev)}
-                className="rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                className="min-h-[42px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-center text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
               >
                 {showOutline
                   ? 'Örnek Cevap Rehberini Gizle'
@@ -560,7 +601,7 @@ export function InterviewSessionStudio({
                 type="button"
                 disabled={evaluatingId === activeQuestion.id}
                 onClick={() => void handleEvaluateCurrent()}
-                className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
               >
                 {evaluatingId === activeQuestion.id && (
                   <span
@@ -666,11 +707,11 @@ export function InterviewSessionStudio({
       {/* Mod 2: Tüm Sorular & Çalışma Rehberi */}
       {viewMode === 'guide' && (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             <button
               type="button"
               onClick={() => setCategoryFilter('all')}
-              className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 categoryFilter === 'all'
                   ? 'border-violet-600 bg-violet-600 text-white'
                   : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
@@ -685,7 +726,7 @@ export function InterviewSessionStudio({
                   key={cat}
                   type="button"
                   onClick={() => setCategoryFilter(cat)}
-                  className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
                     categoryFilter === cat
                       ? 'border-violet-600 bg-violet-600 text-white'
                       : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'

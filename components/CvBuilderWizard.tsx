@@ -317,9 +317,9 @@ export function CvBuilderWizard({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Üst Örnek Persona & Hızlı Doldurma Çubuğu */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="space-y-0.5">
           <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             Bilgilerinizi günlük dille girin, yapay zekâ profesyonel CV’ye dönüştürsün
@@ -329,12 +329,12 @@ export function CvBuilderWizard({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           {hasGeneratedCv && onReturnToStudio && (
             <button
               type="button"
               onClick={onReturnToStudio}
-              className="rounded-xl border border-sky-300 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-200"
+              className="col-span-2 min-h-[40px] rounded-xl border border-sky-300 bg-sky-50 px-3 py-1.5 text-center text-xs font-semibold text-sky-800 hover:bg-sky-100 sm:col-span-1 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-200"
             >
               Oluşturulan CV’ye Dön →
             </button>
@@ -342,14 +342,14 @@ export function CvBuilderWizard({
           <button
             type="button"
             onClick={() => onChange(STUDENT_SAMPLE_DRAFT)}
-            className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-sky-300 hover:bg-sky-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+            className="min-h-[38px] rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-sky-300 hover:bg-sky-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
           >
             🎓 Öğrenci Örneği
           </button>
           <button
             type="button"
             onClick={() => onChange(MARKETING_SAMPLE_DRAFT)}
-            className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-sky-300 hover:bg-sky-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+            className="min-h-[38px] rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-sky-300 hover:bg-sky-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
           >
             💼 Pazarlama Örneği
           </button>
@@ -359,7 +359,7 @@ export function CvBuilderWizard({
               onChange(createEmptyBuilderDraft());
               setStepIdx(0);
             }}
-            className="rounded-xl border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-800 dark:border-zinc-700 dark:text-zinc-400"
+            className="col-span-2 min-h-[38px] rounded-xl border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-800 sm:col-span-1 dark:border-zinc-700 dark:text-zinc-400"
           >
             Temizle
           </button>
@@ -367,35 +367,46 @@ export function CvBuilderWizard({
       </div>
 
       {/* Adım İlerleme Çubuğu */}
-      <nav
-        aria-label="CV Oluşturma Adımları"
-        className="grid grid-cols-2 gap-2 sm:grid-cols-5"
-      >
-        {WIZARD_STEPS.map((step, idx) => {
-          const isActive = idx === stepIdx;
-          const isCompleted = idx < stepIdx;
-          return (
-            <button
-              key={step.key}
-              type="button"
-              onClick={() => setStepIdx(idx)}
-              className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-all ${
-                isActive
-                  ? 'border-sky-500 bg-sky-50 text-sky-900 shadow-xs dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-100'
-                  : isCompleted
-                    ? 'border-emerald-200 bg-emerald-50/70 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300'
-                    : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
-              }`}
-            >
-              <span>{step.title}</span>
-              {isCompleted && <span aria-hidden="true">✓</span>}
-            </button>
-          );
-        })}
-      </nav>
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between px-0.5 text-xs sm:hidden">
+          <span className="font-semibold text-sky-700 dark:text-sky-300">
+            Adım {stepIdx + 1} / {WIZARD_STEPS.length}
+          </span>
+          <span className="font-medium text-zinc-500 dark:text-zinc-400">
+            {activeStep.shortTitle}
+          </span>
+        </div>
+
+        <nav
+          aria-label="CV Oluşturma Adımları"
+          className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0"
+        >
+          {WIZARD_STEPS.map((step, idx) => {
+            const isActive = idx === stepIdx;
+            const isCompleted = idx < stepIdx;
+            return (
+              <button
+                key={step.key}
+                type="button"
+                onClick={() => setStepIdx(idx)}
+                className={`flex min-h-[40px] shrink-0 items-center justify-between gap-2 whitespace-nowrap rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all sm:shrink ${
+                  isActive
+                    ? 'border-sky-500 bg-sky-50 text-sky-900 shadow-xs dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-100'
+                    : isCompleted
+                      ? 'border-emerald-200 bg-emerald-50/70 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-300'
+                      : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
+                }`}
+              >
+                <span>{step.title}</span>
+                {isCompleted && <span aria-hidden="true">✓</span>}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
 
       {/* Aktif Adım Kartı */}
-      <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
         {activeStep.key === 'profile' && (
           <div className="space-y-6">
             <div>
@@ -412,7 +423,7 @@ export function CvBuilderWizard({
               <p className="mb-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                 Şu anki durumunuz
               </p>
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
                 {CAREER_LEVEL_OPTIONS.map((opt) => {
                   const selected = draft.careerLevel === opt.value;
                   return (
@@ -730,7 +741,7 @@ export function CvBuilderWizard({
                   </span>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <input
                   type="text"
                   value={langNameInput}
@@ -742,12 +753,12 @@ export function CvBuilderWizard({
                     }
                   }}
                   placeholder="Dil adı (örn. İngilizce, Almanca)"
-                  className={`${INPUT_CLASS} flex-1 min-w-[180px]`}
+                  className={`${INPUT_CLASS} min-w-0 flex-1`}
                 />
                 <select
                   value={langLevelInput}
                   onChange={(e) => setLangLevelInput(e.target.value)}
-                  className={`${INPUT_CLASS} w-48`}
+                  className={`${INPUT_CLASS} w-full sm:w-48`}
                 >
                   {LANGUAGE_LEVEL_OPTIONS.map((lvl) => (
                     <option key={lvl} value={lvl}>
@@ -758,7 +769,7 @@ export function CvBuilderWizard({
                 <button
                   type="button"
                   onClick={handleAddLanguage}
-                  className="rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+                  className="min-h-[42px] w-full shrink-0 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800 sm:w-auto dark:bg-zinc-100 dark:text-zinc-900"
                 >
                   Dil Ekle
                 </button>
@@ -806,12 +817,12 @@ export function CvBuilderWizard({
                     }
                   }}
                   placeholder="Örn. Google Dijital Pazarlama Sertifikası, İleri Excel..."
-                  className={`${INPUT_CLASS} flex-1`}
+                  className={`${INPUT_CLASS} min-w-0 flex-1`}
                 />
                 <button
                   type="button"
                   onClick={handleAddCertInput}
-                  className="rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+                  className="min-h-[42px] shrink-0 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
                 >
                   Ekle
                 </button>
@@ -1115,12 +1126,12 @@ export function CvBuilderWizard({
                     }
                   }}
                   placeholder="Virgülle ayırarak yazın (örn. Excel, Sunum Teknikleri, AutoCAD, SQL)..."
-                  className={`${INPUT_CLASS} flex-1`}
+                  className={`${INPUT_CLASS} min-w-0 flex-1`}
                 />
                 <button
                   type="button"
                   onClick={handleAddSkillInput}
-                  className="rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+                  className="min-h-[42px] shrink-0 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
                 >
                   Ekle
                 </button>
@@ -1177,35 +1188,35 @@ export function CvBuilderWizard({
         )}
 
         {/* Alt Gezinme & Oluştur Butonu */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 pt-5 dark:border-zinc-800">
+        <div className="mt-6 flex flex-col-reverse gap-2.5 border-t border-zinc-200 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
           <button
             type="button"
             disabled={stepIdx === 0 || loading}
             onClick={() => setStepIdx((prev) => Math.max(0, prev - 1))}
-            className="rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+            className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-center text-xs font-semibold text-zinc-700 hover:bg-zinc-50 disabled:opacity-40 sm:w-auto dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
           >
             ← Önceki Adım
           </button>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
             {stepIdx < WIZARD_STEPS.length - 1 ? (
               <>
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={onSubmit}
-                  className="rounded-xl border border-sky-300 bg-sky-50 px-4 py-2.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-200"
-                >
-                  {loading ? 'Hazırlanıyor...' : '✨ Şimdiki Bilgilerle CV Oluştur'}
-                </button>
                 <button
                   type="button"
                   onClick={() =>
                     setStepIdx((prev) => Math.min(WIZARD_STEPS.length - 1, prev + 1))
                   }
-                  className="rounded-xl bg-zinc-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950"
+                  className="min-h-[44px] w-full rounded-xl bg-zinc-900 px-5 py-2.5 text-center text-xs font-semibold text-white hover:bg-zinc-800 sm:order-2 sm:w-auto dark:bg-white dark:text-zinc-950"
                 >
                   Sonraki Adım →
+                </button>
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={onSubmit}
+                  className="min-h-[42px] w-full rounded-xl border border-sky-300 bg-sky-50 px-4 py-2.5 text-center text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50 sm:order-1 sm:w-auto dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-200"
+                >
+                  {loading ? 'Hazırlanıyor...' : '✨ Şimdiki Bilgilerle CV Oluştur'}
                 </button>
               </>
             ) : (
@@ -1213,7 +1224,7 @@ export function CvBuilderWizard({
                 type="button"
                 disabled={loading}
                 onClick={onSubmit}
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-sky-700 disabled:opacity-50"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-sky-700 disabled:opacity-50 sm:w-auto"
               >
                 <span aria-hidden="true">{loading ? '⏳' : '✨'}</span>
                 <span>{loading ? 'AI CV ve Tiyolar Hazırlanıyor...' : 'AI ile CV’mi Oluştur'}</span>

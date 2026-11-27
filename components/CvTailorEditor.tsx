@@ -225,7 +225,7 @@ export function CvTailorEditor({
   return (
     <section className="rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
       {/* Üst Başlık ve Belge Dili Seçimi */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3.5 sm:px-5 sm:py-4 dark:border-zinc-800">
         <div>
           <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
             İnteraktif CV Editörü
@@ -242,7 +242,7 @@ export function CvTailorEditor({
               key={lang}
               type="button"
               onClick={() => updateLanguage(lang)}
-              className={`rounded-md px-2 py-1 font-semibold uppercase transition-colors ${
+              className={`min-h-[30px] rounded-md px-2.5 py-1 font-semibold uppercase transition-colors ${
                 cv.language === lang
                   ? 'bg-indigo-600 text-white'
                   : 'text-zinc-600 hover:bg-zinc-200/70 dark:text-zinc-400 dark:hover:bg-zinc-800'
@@ -255,7 +255,7 @@ export function CvTailorEditor({
       </div>
 
       {/* Bölüm Sekmeleri */}
-      <div className="flex flex-wrap gap-1.5 border-b border-zinc-200 bg-zinc-50/70 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950/40">
+      <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto border-b border-zinc-200 bg-zinc-50/70 px-3.5 py-2.5 sm:flex-wrap sm:px-4 sm:py-3 dark:border-zinc-800 dark:bg-zinc-950/40">
         {tabs.map((tab) => {
           const isActive = activeSection === tab.key;
           return (
@@ -263,7 +263,7 @@ export function CvTailorEditor({
               key={tab.key}
               type="button"
               onClick={() => setActiveSection(tab.key)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 isActive
                   ? 'bg-indigo-600 text-white shadow-xs'
                   : 'bg-white text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-300 dark:ring-zinc-800 dark:hover:bg-zinc-800'
@@ -288,7 +288,7 @@ export function CvTailorEditor({
       </div>
 
       {/* Aktif Bölüm İçeriği */}
-      <div className="p-5">
+      <div className="p-4 sm:p-5">
         {activeSection === 'contact' && (
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -430,7 +430,7 @@ export function CvTailorEditor({
             {cv.experience.map((item, idx) => (
               <div
                 key={`exp-${idx}`}
-                className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-950/40"
+                className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-3.5 sm:p-4 dark:border-zinc-800 dark:bg-zinc-950/40"
               >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
@@ -599,7 +599,7 @@ export function CvTailorEditor({
             {cv.projects.map((proj, idx) => (
               <div
                 key={`proj-${idx}`}
-                className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-950/40"
+                className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-3.5 sm:p-4 dark:border-zinc-800 dark:bg-zinc-950/40"
               >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
@@ -807,12 +807,12 @@ export function CvTailorEditor({
                       }
                     }}
                     placeholder="Yeni yetenek ekle (virgülle ayırabilirsiniz)..."
-                    className={`${INPUT_CLASS} flex-1 text-xs`}
+                    className={`${INPUT_CLASS} min-w-0 flex-1 text-xs`}
                   />
                   <button
                     type="button"
                     onClick={() => handleAddSkillToGroup(idx)}
-                    className="rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                    className="min-h-[38px] shrink-0 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
                   >
                     Ekle
                   </button>
@@ -921,22 +921,25 @@ export function CvTailorEditor({
               <p className="mb-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                 Yabancı Diller
               </p>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {(cv.languages ?? []).map((lang, idx) => (
-                  <div key={`lang-${idx}`} className="flex items-center gap-2">
+                  <div
+                    key={`lang-${idx}`}
+                    className="grid grid-cols-[1fr_auto] gap-2 sm:flex sm:items-center"
+                  >
                     <input
                       type="text"
                       value={lang.language}
                       onChange={(e) => updateLanguageItem(idx, { language: e.target.value })}
                       placeholder="Dil (örn. İngilizce)"
-                      className={`${INPUT_CLASS} flex-1 text-xs`}
+                      className={`${INPUT_CLASS} min-w-0 flex-1 text-xs`}
                     />
                     <input
                       type="text"
                       value={lang.level}
                       onChange={(e) => updateLanguageItem(idx, { level: e.target.value })}
                       placeholder="Seviye (örn. B2 / İleri)"
-                      className={`${INPUT_CLASS} w-36 text-xs`}
+                      className={`${INPUT_CLASS} col-span-2 w-full text-xs sm:col-span-1 sm:w-36`}
                     />
                     <button
                       type="button"
@@ -946,7 +949,7 @@ export function CvTailorEditor({
                           languages: (cv.languages ?? []).filter((_, i) => i !== idx),
                         })
                       }
-                      className="rounded-lg border border-zinc-200 px-2.5 py-2 text-xs text-zinc-500 hover:text-rose-600 dark:border-zinc-700"
+                      className="col-start-2 row-start-1 min-h-[38px] shrink-0 rounded-lg border border-zinc-200 px-2.5 py-2 text-xs text-zinc-500 hover:text-rose-600 dark:border-zinc-700"
                       aria-label="Dili sil"
                     >
                       ✕
@@ -954,7 +957,7 @@ export function CvTailorEditor({
                   </div>
                 ))}
               </div>
-              <div className="mt-2.5 flex flex-wrap gap-2">
+              <div className="mt-2.5 flex flex-col gap-2 sm:flex-row">
                 <input
                   type="text"
                   value={langNameDraft}
@@ -966,19 +969,19 @@ export function CvTailorEditor({
                     }
                   }}
                   placeholder="Yeni dil ekle (örn. İngilizce)..."
-                  className={`${INPUT_CLASS} flex-1 min-w-[160px] text-xs`}
+                  className={`${INPUT_CLASS} min-w-0 w-full text-xs sm:flex-1`}
                 />
                 <input
                   type="text"
                   value={langLevelDraft}
                   onChange={(e) => setLangLevelDraft(e.target.value)}
                   placeholder="Seviye (B2)"
-                  className={`${INPUT_CLASS} w-28 text-xs`}
+                  className={`${INPUT_CLASS} w-full text-xs sm:w-32`}
                 />
                 <button
                   type="button"
                   onClick={handleAddLanguage}
-                  className="rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+                  className="min-h-[40px] w-full shrink-0 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800 sm:w-auto dark:bg-zinc-100 dark:text-zinc-900"
                 >
                   Ekle
                 </button>
@@ -1002,7 +1005,7 @@ export function CvTailorEditor({
                         );
                         onChange({ ...cv, certifications: next });
                       }}
-                      className={`${INPUT_CLASS} flex-1 text-xs`}
+                      className={`${INPUT_CLASS} min-w-0 flex-1 text-xs`}
                     />
                     <button
                       type="button"
@@ -1012,7 +1015,7 @@ export function CvTailorEditor({
                           certifications: cv.certifications.filter((_, i) => i !== idx),
                         })
                       }
-                      className="rounded-lg border border-zinc-200 px-2.5 py-2 text-xs text-zinc-500 hover:text-rose-600 dark:border-zinc-700"
+                      className="min-h-[38px] shrink-0 rounded-lg border border-zinc-200 px-2.5 py-2 text-xs text-zinc-500 hover:text-rose-600 dark:border-zinc-700"
                     >
                       ✕
                     </button>
@@ -1031,12 +1034,12 @@ export function CvTailorEditor({
                     }
                   }}
                   placeholder="Yeni sertifika ekle..."
-                  className={`${INPUT_CLASS} flex-1 text-xs`}
+                  className={`${INPUT_CLASS} min-w-0 flex-1 text-xs`}
                 />
                 <button
                   type="button"
                   onClick={handleAddCertification}
-                  className="rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+                  className="min-h-[38px] shrink-0 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
                 >
                   Ekle
                 </button>

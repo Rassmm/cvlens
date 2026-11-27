@@ -98,9 +98,9 @@ export function CvDocumentPreview({ doc, template = 'classic' }: CvDocumentPrevi
     : 'border-b border-zinc-300 pb-1 text-xs font-bold tracking-wider text-zinc-900';
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-zinc-100/80 p-3 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900/70">
-      <div className="mb-3 flex items-center justify-between px-1">
-        <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+    <div className="rounded-2xl border border-zinc-200 bg-zinc-100/80 p-2.5 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900/70">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-1 sm:mb-3">
+        <span className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 sm:text-xs dark:text-zinc-400">
           Canlı A4 ATS Önizleme
         </span>
         <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700">
@@ -109,7 +109,7 @@ export function CvDocumentPreview({ doc, template = 'classic' }: CvDocumentPrevi
       </div>
 
       {/* Gerçek beyaz kağıt yüzeyi (karanlık modda dahi PDF çıktısını doğru yansıtır) */}
-      <article className="mx-auto max-w-[760px] rounded-lg bg-white p-6 text-[13px] leading-relaxed text-zinc-900 shadow-md ring-1 ring-zinc-200 sm:p-8">
+      <article className="mx-auto max-w-[760px] overflow-hidden break-words rounded-lg bg-white p-4 text-[12.5px] leading-relaxed text-zinc-900 shadow-md ring-1 ring-zinc-200 sm:p-8 sm:text-[13px]">
         {/* Başlık ve İletişim */}
         <header
           className={
@@ -119,7 +119,7 @@ export function CvDocumentPreview({ doc, template = 'classic' }: CvDocumentPrevi
           }
         >
           <h2
-            className={`text-xl font-bold tracking-tight ${
+            className={`text-lg font-bold tracking-tight sm:text-xl ${
               isModern ? 'text-indigo-950' : 'text-zinc-900'
             }`}
           >
@@ -127,7 +127,7 @@ export function CvDocumentPreview({ doc, template = 'classic' }: CvDocumentPrevi
           </h2>
           {doc.contact.headline.trim() && (
             <p
-              className={`mt-0.5 text-sm font-semibold ${
+              className={`mt-0.5 text-xs font-semibold sm:text-sm ${
                 isModern ? 'text-indigo-700' : 'text-zinc-700'
               }`}
             >
@@ -135,9 +135,9 @@ export function CvDocumentPreview({ doc, template = 'classic' }: CvDocumentPrevi
             </p>
           )}
           {contactItems.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1 text-xs text-zinc-600">
+            <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[11px] text-zinc-600 sm:gap-x-2.5 sm:text-xs">
               {contactItems.map((item, idx) => (
-                <span key={`${idx}-${item}`} className="inline-flex items-center gap-2">
+                <span key={`${idx}-${item}`} className="inline-flex max-w-full items-center gap-1.5 break-all sm:gap-2">
                   {idx > 0 && <span aria-hidden="true">·</span>}
                   <span>{item}</span>
                 </span>
@@ -214,7 +214,7 @@ export function CvDocumentPreview({ doc, template = 'classic' }: CvDocumentPrevi
                         )}
                       </p>
                       {proj.link.trim() && (
-                        <p className="text-xs text-indigo-700">{proj.link.trim()}</p>
+                        <p className="break-all text-xs text-indigo-700">{proj.link.trim()}</p>
                       )}
                     </div>
                     {bullets.length > 0 && (

@@ -131,8 +131,8 @@ export function CvCoachPanel({
   return (
     <section className="rounded-2xl border border-sky-200/90 bg-white shadow-sm dark:border-sky-800/60 dark:bg-zinc-900">
       {/* Üst Koç Özeti ve Hazırlık Skoru */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
-        <div className="flex-1 space-y-1.5">
+      <div className="flex flex-col gap-3 border-b border-zinc-200 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4 sm:px-5 sm:py-4 dark:border-zinc-800">
+        <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
               AI CV Koçu &amp; Tiyolar
@@ -141,7 +141,7 @@ export function CvCoachPanel({
               Hazırlık Puanı: <strong className="text-zinc-900 dark:text-zinc-100">{readiness.score} / 100</strong>
             </span>
           </div>
-          <p className="text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+          <p className="break-words text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
             {coachSummary}
           </p>
         </div>
@@ -149,18 +149,18 @@ export function CvCoachPanel({
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+          className="min-h-[36px] self-start rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
         >
           {expanded ? 'Tiyoları Gizle' : `Tiyoları Göster (${coachingTips.length + skillBoosts.length})`}
         </button>
       </div>
 
       {/* Canlı Hazırlık Kontrol Çubuğu */}
-      <div className="flex flex-wrap gap-1.5 border-b border-zinc-100 bg-zinc-50/70 px-5 py-2.5 dark:border-zinc-800/80 dark:bg-zinc-950/40">
+      <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto border-b border-zinc-100 bg-zinc-50/70 px-4 py-2.5 sm:flex-wrap sm:px-5 dark:border-zinc-800/80 dark:bg-zinc-950/40">
         {readiness.items.map((item) => (
           <span
             key={item.label}
-            className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium ${
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${
               item.ok
                 ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800'
                 : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:ring-amber-800'
@@ -173,7 +173,7 @@ export function CvCoachPanel({
       </div>
 
       {expanded && (
-        <div className="space-y-5 p-5">
+        <div className="space-y-5 p-4 sm:p-5">
           {/* Beceri Öne Çıkarma Rehberi */}
           {skillBoosts.length > 0 && (
             <div className="space-y-2.5">
@@ -268,13 +268,13 @@ export function CvCoachPanel({
                         </button>
                       </div>
 
-                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      <p className="mt-1.5 break-words text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
                         {tip.advice}
                       </p>
 
                       {tip.exampleSnippet && (
-                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200/80 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900">
-                          <p className="flex-1 text-[11px] text-zinc-700 dark:text-zinc-300">
+                        <div className="mt-2 flex flex-col items-start gap-2 rounded-lg border border-zinc-200/80 bg-white px-3 py-2 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900">
+                          <p className="min-w-0 flex-1 break-words text-[11px] text-zinc-700 dark:text-zinc-300">
                             <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                               Örnek:
                             </span>{' '}
@@ -283,7 +283,7 @@ export function CvCoachPanel({
                           <button
                             type="button"
                             onClick={() => handleCopySnippet(tip.id, tip.exampleSnippet)}
-                            className="rounded-md border border-zinc-200 px-2 py-1 text-[10px] font-semibold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300"
+                            className="min-h-[34px] w-full shrink-0 rounded-md border border-zinc-200 px-2.5 py-1 text-center text-[11px] font-semibold text-zinc-700 hover:bg-zinc-100 sm:w-auto sm:text-[10px] dark:border-zinc-700 dark:text-zinc-300"
                           >
                             {copiedId === tip.id ? 'Kopyalandı ✓' : 'Örneği Kopyala'}
                           </button>

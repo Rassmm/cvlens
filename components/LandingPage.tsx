@@ -251,40 +251,42 @@ export function LandingPage() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/60 via-white/25 to-white/85 dark:from-zinc-950/65 dark:via-zinc-950/25 dark:to-zinc-950/90"
         />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
-          <div className="space-y-6 lg:col-span-7">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:py-20">
+          <div className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-7">
             <Link
               href="/create"
-              className="group inline-flex items-center gap-2 rounded-full border border-sky-200/90 bg-sky-50/95 px-3.5 py-1.5 text-xs font-semibold text-sky-800 shadow-xs transition-colors hover:border-sky-300 hover:bg-sky-100/90 dark:border-sky-800/80 dark:bg-zinc-900 dark:text-sky-300 dark:hover:border-sky-700"
+              className="group inline-flex max-w-full items-center gap-2 rounded-full border border-sky-200/90 bg-sky-50/95 px-3 py-1.5 text-[11px] font-semibold text-sky-800 shadow-xs transition-colors hover:border-sky-300 hover:bg-sky-100/90 sm:px-3.5 sm:text-xs dark:border-sky-800/80 dark:bg-zinc-900 dark:text-sky-300 dark:hover:border-sky-700"
             >
-              <span className="h-2 w-2 rounded-full bg-sky-500" />
-              <span>Yeni Modül · Sıfırdan AI CV Oluşturucu &amp; Koç Yayında</span>
+              <span className="h-2 w-2 shrink-0 rounded-full bg-sky-500" />
+              <span className="truncate sm:whitespace-normal">
+                Yeni Modül · Sıfırdan AI CV Oluşturucu &amp; Koç Yayında
+              </span>
               <span
                 aria-hidden="true"
-                className="transition-transform group-hover:translate-x-0.5"
+                className="shrink-0 transition-transform group-hover:translate-x-0.5"
               >
                 →
               </span>
             </Link>
 
-            <h1 className="py-1 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl sm:leading-[1.12] dark:text-zinc-50">
+            <h1 className="py-0.5 text-3xl font-extrabold tracking-tight text-zinc-900 sm:py-1 sm:text-5xl sm:leading-[1.12] dark:text-zinc-50">
               CV&apos;nizi sıfırdan{' '}
-              <span className="inline-block bg-gradient-to-r from-sky-600 via-indigo-600 to-emerald-600 bg-clip-text py-1 text-transparent dark:from-sky-400 dark:via-indigo-400 dark:to-emerald-400">
+              <span className="inline-block bg-gradient-to-r from-sky-600 via-indigo-600 to-emerald-600 bg-clip-text py-0.5 text-transparent sm:py-1 dark:from-sky-400 dark:via-indigo-400 dark:to-emerald-400">
                 oluşturun, ölçün
               </span>{' '}
               ve mülakata hazırlanın.
             </h1>
 
-            <p className="max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
+            <p className="max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
               CVLens; ham bilgilerinizden koçluk tiyolarıyla sıfırdan CV oluşturur, deterministik
               ATS kuralları ve Gemini ile ilan uyumunu puanlar, ön yazı üretir ve teknik mülakat
               simülasyonuyla cevaplarınızı değerlendirir.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Button
                 asChild
-                className="group h-auto rounded-xl bg-zinc-900 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-100"
+                className="group h-auto min-h-[46px] w-full justify-center rounded-xl bg-zinc-900 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-800 sm:w-auto dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-100"
               >
                 <Link href="/create">
                   <span>Sıfırdan CV Oluştur</span>
@@ -297,22 +299,24 @@ export function LandingPage() {
                 </Link>
               </Button>
 
-              <Link
-                href="/analyze"
-                className="inline-flex items-center gap-2 rounded-xl border border-indigo-300 bg-indigo-50 px-4 py-3 text-sm font-semibold text-indigo-800 transition-colors hover:bg-indigo-100 dark:border-indigo-700/70 dark:bg-indigo-950/80 dark:text-indigo-200 dark:hover:bg-indigo-900/80"
-              >
-                <span>Hibrit CV Analizi</span>
-              </Link>
+              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:items-center sm:gap-3">
+                <Link
+                  href="/analyze"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-indigo-300 bg-indigo-50 px-3 py-2.5 text-center text-xs font-semibold text-indigo-800 transition-colors hover:bg-indigo-100 sm:px-4 sm:py-3 sm:text-sm dark:border-indigo-700/70 dark:bg-indigo-950/80 dark:text-indigo-200 dark:hover:bg-indigo-900/80"
+                >
+                  <span>Hibrit CV Analizi</span>
+                </Link>
 
-              <Link
-                href="/interview-prep"
-                className="inline-flex items-center gap-2 rounded-xl border border-violet-300 bg-violet-50 px-4 py-3 text-sm font-semibold text-violet-800 transition-colors hover:bg-violet-100 dark:border-violet-700/70 dark:bg-violet-950/80 dark:text-violet-200 dark:hover:bg-violet-900/80"
-              >
-                <span>Mülakat Simülatörü</span>
-              </Link>
+                <Link
+                  href="/interview-prep"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-violet-300 bg-violet-50 px-3 py-2.5 text-center text-xs font-semibold text-violet-800 transition-colors hover:bg-violet-100 sm:px-4 sm:py-3 sm:text-sm dark:border-violet-700/70 dark:bg-violet-950/80 dark:text-violet-200 dark:hover:bg-violet-900/80"
+                >
+                  <span>Mülakat Simülatörü</span>
+                </Link>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2 pt-2 text-[11px] font-medium text-zinc-600 sm:flex sm:flex-wrap sm:gap-x-5 sm:text-xs dark:text-zinc-400">
               <span>✓ %40 Kural + %60 AI Şeffaf Skor</span>
               <span>✓ [%X] Sıfır Halüsinasyon</span>
               <span>✓ Canlı Mülakat Puanlama</span>
@@ -321,18 +325,18 @@ export function LandingPage() {
           </div>
 
           {/* Sağ Ürün Önizleme Kartı */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="mb-4 flex items-center justify-between border-b border-zinc-200/80 pb-3 dark:border-zinc-800">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <div className="min-w-0 lg:col-span-5">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-lg sm:p-5 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 pb-3 dark:border-zinc-800">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 sm:text-xs dark:text-zinc-400">
                     Canlı Kariyer Akışı Etkisi
                   </p>
-                  <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                  <p className="truncate text-sm font-bold text-zinc-900 dark:text-zinc-100">
                     Senior Full-Stack Engineer
                   </p>
                 </div>
-                <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-800">
+                <span className="shrink-0 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-800">
                   +32 ATS Puanı
                 </span>
               </div>
@@ -410,12 +414,12 @@ export function LandingPage() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-7xl space-y-16 px-4 py-14 sm:px-6">
-        {/* Simetrik 2x2 Araç Merkezi Grid'i */}
-        <section id="tools" className="space-y-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+      <main className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:space-y-16 sm:px-6 sm:py-14">
+        {/* Araç Merkezi Grid'i */}
+        <section id="tools" className="space-y-6 sm:space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              <h2 className="text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-50">
                 CVLens Araç Merkezi
               </h2>
               <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
@@ -429,7 +433,7 @@ export function LandingPage() {
             </span>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {activeTools.map((tool, idx) => (
               <ToolModuleCard key={tool.id} tool={tool} index={idx} />
             ))}
@@ -454,19 +458,19 @@ export function LandingPage() {
         </section>
 
         {/* 5 Adımda Uçtan Uca Kariyer Akışı */}
-        <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="mb-6">
-            <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+        <section className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="mb-5 sm:mb-6">
+            <h2 className="text-lg font-bold tracking-tight text-zinc-900 sm:text-xl dark:text-zinc-50">
               5 Adımda Sıfırdan Mülakata Tam Hazırlık
             </h2>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="mt-1 text-xs text-zinc-600 sm:text-sm dark:text-zinc-400">
               Oturum aktarımı sayesinde CV ve iş ilanını tekrar yüklemeden tüm modüller arasında
               kesintisiz geçiş yapın
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
-            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
+          <div className="grid gap-3.5 sm:gap-5 md:grid-cols-2 lg:grid-cols-5">
+            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sky-600 text-xs font-bold text-white">
                 1
               </span>
@@ -479,7 +483,7 @@ export function LandingPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
+            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">
                 2
               </span>
@@ -492,7 +496,7 @@ export function LandingPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
+            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-xs font-bold text-white">
                 3
               </span>
@@ -505,7 +509,7 @@ export function LandingPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
+            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-600 text-xs font-bold text-white">
                 4
               </span>
@@ -518,7 +522,7 @@ export function LandingPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
+            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-violet-600 text-xs font-bold text-white">
                 5
               </span>
@@ -535,9 +539,9 @@ export function LandingPage() {
       </main>
 
       <footer className="border-t border-zinc-200 bg-white py-6 dark:border-zinc-800 dark:bg-zinc-950">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-zinc-500 sm:px-6 dark:text-zinc-400">
+        <div className="mx-auto flex max-w-7xl flex-col items-start gap-3 px-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-zinc-400">
           <p>CVLens — Deterministik Kurallar (%40) + Gemini Structured Output (%60)</p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {activeTools.map((tool) => (
               <Link
                 key={`footer-${tool.id}`}

@@ -65,9 +65,9 @@ export function CoverLetterPreview({ doc }: CoverLetterPreviewProps) {
     Boolean(fullName) && !signOff.toLowerCase().includes(fullName.toLowerCase());
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-zinc-100/80 p-3 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900/70">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
-        <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+    <div className="rounded-2xl border border-zinc-200 bg-zinc-100/80 p-2.5 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900/70">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-1 sm:mb-3">
+        <span className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 sm:text-xs dark:text-zinc-400">
           Canlı A4 Ön Yazı Önizlemesi
         </span>
         <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700">
@@ -76,20 +76,20 @@ export function CoverLetterPreview({ doc }: CoverLetterPreviewProps) {
       </div>
 
       {/* Beyaz kırtasiye kağıdı (karanlık modda dahi PDF çıktısıyla birebir) */}
-      <article className="mx-auto max-w-[740px] rounded-lg bg-white p-6 text-[13.5px] leading-relaxed text-zinc-900 shadow-md ring-1 ring-zinc-200 sm:p-9">
+      <article className="mx-auto max-w-[740px] overflow-hidden break-words rounded-lg bg-white p-4 text-[12.5px] leading-relaxed text-zinc-900 shadow-md ring-1 ring-zinc-200 sm:p-9 sm:text-[13.5px]">
         <header className="border-b-2 border-zinc-900 pb-3.5">
-          <h2 className="text-xl font-bold tracking-tight text-zinc-900">
+          <h2 className="text-lg font-bold tracking-tight text-zinc-900 sm:text-xl">
             {fullName || 'Ad Soyad'}
           </h2>
           {doc.header.headline.trim() && (
-            <p className="mt-0.5 text-sm font-semibold text-zinc-700">
+            <p className="mt-0.5 text-xs font-semibold text-zinc-700 sm:text-sm">
               {doc.header.headline.trim()}
             </p>
           )}
           {contactItems.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1 text-xs text-zinc-600">
+            <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[11px] text-zinc-600 sm:gap-x-2.5 sm:text-xs">
               {contactItems.map((item, idx) => (
-                <span key={`${idx}-${item}`} className="inline-flex items-center gap-2">
+                <span key={`${idx}-${item}`} className="inline-flex max-w-full items-center gap-1.5 break-all sm:gap-2">
                   {idx > 0 && <span aria-hidden="true">·</span>}
                   <span>{item}</span>
                 </span>

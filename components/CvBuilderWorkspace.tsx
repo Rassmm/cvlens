@@ -336,26 +336,26 @@ export function CvBuilderWorkspace() {
             <button
               type="button"
               onClick={() => setMode('wizard')}
-              className="rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+              className="min-h-[38px] rounded-xl border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 sm:px-3 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
             >
-              ← Bilgileri Düzenle
+              ← Düzenle
             </button>
           ) : undefined
         }
       />
 
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-7xl space-y-6 px-3.5 py-5 sm:space-y-8 sm:px-6 sm:py-8">
         {/* Başlık Alanı */}
         <header className="space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800 dark:border-sky-800/70 dark:bg-sky-950/60 dark:text-sky-200">
+          <div className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-semibold text-sky-800 sm:gap-2 sm:text-xs dark:border-sky-800/70 dark:bg-sky-950/60 dark:text-sky-200">
             <span>AI CV Oluşturucu &amp; Kariyer Koçu</span>
             <span aria-hidden="true">·</span>
             <span>Öğrenciler &amp; Tüm Meslekler</span>
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
+          <h1 className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
             Sıfırdan Profesyonel CV Oluşturun
           </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="max-w-3xl text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400">
             Hazır bir CV’niz olmasa bile bilgilerinizi kendi cümlelerinizle girin; yapay zekâ hem cümlelerinizi profesyonel hale getirsin hem de hangi becerinizde neleri vurgulamanız gerektiğine dair size özel tiyolar versin.
           </p>
         </header>
@@ -371,14 +371,14 @@ export function CvBuilderWorkspace() {
             onReturnToStudio={() => setMode('studio')}
           />
         ) : (
-          <div ref={studioRef} className="space-y-6">
+          <div ref={studioRef} className="space-y-5 scroll-mt-20 sm:space-y-6">
             {/* Üst Stüdyo Araç Çubuğu */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-xs sm:p-4 lg:flex-row lg:items-center lg:justify-between dark:border-zinc-800 dark:bg-zinc-900">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setMode('wizard')}
-                  className="rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
+                  className="min-h-[38px] rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 sm:px-3.5 sm:py-2 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
                 >
                   ← Bilgileri Düzenle
                 </button>
@@ -386,9 +386,9 @@ export function CvBuilderWorkspace() {
                   type="button"
                   disabled={generating}
                   onClick={handleGenerateCv}
-                  className="rounded-xl border border-sky-300 bg-sky-50 px-3.5 py-2 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-200"
+                  className="min-h-[38px] rounded-xl border border-sky-300 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50 sm:px-3.5 sm:py-2 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-200"
                 >
-                  {generating ? 'Yeniden Üretiliyor...' : '↻ AI ile Yeniden Oluştur'}
+                  {generating ? 'Yeniden Üretiliyor...' : '↻ Yeniden Oluştur'}
                 </button>
                 {lastMeta && (
                   <span className="hidden text-[11px] text-zinc-500 sm:inline dark:text-zinc-400">
@@ -397,52 +397,56 @@ export function CvBuilderWorkspace() {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center lg:w-auto">
                 {/* Şablon Seçici */}
-                <div className="flex items-center gap-1 rounded-xl border border-zinc-200 bg-zinc-50 p-1 text-xs dark:border-zinc-700 dark:bg-zinc-950">
-                  <span className="px-1.5 text-zinc-500 dark:text-zinc-400">Şablon:</span>
-                  {(['classic', 'modern'] as const).map((tpl) => (
-                    <button
-                      key={tpl}
-                      type="button"
-                      onClick={() => setTemplate(tpl)}
-                      className={`rounded-lg px-2.5 py-1 font-semibold transition-colors ${
-                        template === tpl
-                          ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950'
-                          : 'text-zinc-600 hover:bg-zinc-200/70 dark:text-zinc-400'
-                      }`}
-                    >
-                      {tpl === 'classic' ? 'Klasik ATS' : 'Modern'}
-                    </button>
-                  ))}
+                <div className="flex w-full items-center justify-between gap-1 rounded-xl border border-zinc-200 bg-zinc-50 p-1 text-xs sm:w-auto dark:border-zinc-700 dark:bg-zinc-950">
+                  <span className="px-2 text-zinc-500 dark:text-zinc-400">Şablon:</span>
+                  <div className="flex items-center gap-1">
+                    {(['classic', 'modern'] as const).map((tpl) => (
+                      <button
+                        key={tpl}
+                        type="button"
+                        onClick={() => setTemplate(tpl)}
+                        className={`rounded-lg px-2.5 py-1.5 font-semibold transition-colors ${
+                          template === tpl
+                            ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950'
+                            : 'text-zinc-600 hover:bg-zinc-200/70 dark:text-zinc-400'
+                        }`}
+                      >
+                        {tpl === 'classic' ? 'Klasik ATS' : 'Modern'}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (placeholders.length > 0) {
-                      setShowPdfWarning(true);
-                    }
-                    printTailoredCvAsPdf(cv, template);
-                  }}
-                  className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-indigo-700"
-                >
-                  A4 PDF İndir
-                </button>
-                <button
-                  type="button"
-                  onClick={() => downloadMarkdownFile(cv)}
-                  className="rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
-                >
-                  Markdown (.md)
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopyPlainText}
-                  className="rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
-                >
-                  {copiedPlainText ? 'Kopyalandı ✓' : 'Metni Kopyala'}
-                </button>
+                <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (placeholders.length > 0) {
+                        setShowPdfWarning(true);
+                      }
+                      printTailoredCvAsPdf(cv, template);
+                    }}
+                    className="col-span-2 min-h-[42px] rounded-xl bg-indigo-600 px-4 py-2 text-center text-xs font-semibold text-white shadow-xs hover:bg-indigo-700 sm:col-span-1"
+                  >
+                    A4 PDF İndir
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => downloadMarkdownFile(cv)}
+                    className="min-h-[38px] rounded-xl border border-zinc-300 bg-white px-3 py-2 text-center text-xs font-semibold text-zinc-700 hover:bg-zinc-50 sm:px-3.5 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
+                  >
+                    Markdown (.md)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyPlainText}
+                    className="min-h-[38px] rounded-xl border border-zinc-300 bg-white px-3 py-2 text-center text-xs font-semibold text-zinc-700 hover:bg-zinc-50 sm:px-3.5 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
+                  >
+                    {copiedPlainText ? 'Kopyalandı ✓' : 'Metni Kopyala'}
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -468,45 +472,45 @@ export function CvBuilderWorkspace() {
             )}
 
             {/* Sonraki Adım: Diğer CVLens Modüllerine Aktarım */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900">
               <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 CV’niz hazır! Başvuracağınız ilana göre bir sonraki adıma geçebilirsiniz:
               </p>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
                 <button
                   type="button"
                   onClick={() => handleHandoffToModule('/tailor')}
-                  className="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200"
+                  className="min-h-[40px] rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-center text-xs font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200"
                 >
                   İlana Göre Uyarla →
                 </button>
                 <button
                   type="button"
                   onClick={() => handleHandoffToModule('/cover-letter')}
-                  className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200"
+                  className="min-h-[40px] rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-center text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200"
                 >
                   Ön Yazı Oluştur →
                 </button>
                 <button
                   type="button"
                   onClick={() => handleHandoffToModule('/interview-prep')}
-                  className="rounded-xl border border-violet-300 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-800 hover:bg-violet-100 dark:border-violet-700 dark:bg-violet-950/60 dark:text-violet-200"
+                  className="min-h-[40px] rounded-xl border border-violet-300 bg-violet-50 px-3 py-1.5 text-center text-xs font-semibold text-violet-800 hover:bg-violet-100 dark:border-violet-700 dark:bg-violet-950/60 dark:text-violet-200"
                 >
                   Mülakat Provası →
                 </button>
               </div>
             </div>
 
-            {/* Mobil Görünüm Seçici */}
-            <div className="flex gap-2 xl:hidden">
+            {/* Yapışkan Mobil Görünüm Seçici */}
+            <div className="sticky top-[57px] z-20 -mx-3.5 flex gap-2 border-b border-zinc-200/80 bg-zinc-50/95 px-3.5 py-2 backdrop-blur-sm xl:hidden dark:border-zinc-800 dark:bg-zinc-950/95">
               {(['editor', 'preview'] as const).map((pane) => (
                 <button
                   key={pane}
                   type="button"
                   onClick={() => setMobilePane(pane)}
-                  className={`flex-1 rounded-xl border py-2 text-xs font-semibold ${
+                  className={`min-h-[40px] flex-1 rounded-xl border py-2 text-xs font-semibold transition-colors ${
                     mobilePane === pane
-                      ? 'border-sky-500 bg-sky-50 text-sky-900 dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-100'
+                      ? 'border-sky-500 bg-sky-600 text-white shadow-xs dark:border-sky-500'
                       : 'border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
                   }`}
                 >
@@ -542,7 +546,7 @@ export function CvBuilderWorkspace() {
 
                 {pendingEnhancement && (
                   <section className="rounded-2xl border border-sky-300 bg-sky-50/70 p-4 shadow-sm dark:border-sky-700 dark:bg-sky-950/30">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                       <div>
                         <p className="text-xs font-bold uppercase tracking-wide text-sky-800 dark:text-sky-300">
                           ✨ AI Bölüm Güçlendirme Önerisi Hazır
@@ -551,18 +555,18 @@ export function CvBuilderWorkspace() {
                           {pendingEnhancement.result.explanation}
                         </p>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex w-full items-center gap-2 sm:w-auto">
                         <button
                           type="button"
                           onClick={() => setPendingEnhancement(null)}
-                          className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                          className="min-h-[40px] flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 sm:flex-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
                         >
                           Vazgeç
                         </button>
                         <button
                           type="button"
                           onClick={applyPendingEnhancement}
-                          className="rounded-lg bg-sky-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-700"
+                          className="min-h-[40px] flex-1 rounded-lg bg-sky-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-700 sm:flex-none"
                         >
                           ✓ Öneriyi Uygula
                         </button>

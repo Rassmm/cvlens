@@ -24,8 +24,8 @@ export function BulletDiffList({ rewrites }: BulletDiffListProps) {
   }
 
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-      <div className="mb-5">
+    <section className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="mb-4 sm:mb-5">
         <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
           Madde İyileştirme Önerileri (Diff Görünümü)
         </h3>
@@ -45,11 +45,11 @@ export function BulletDiffList({ rewrites }: BulletDiffListProps) {
             return (
               <article
                 key={`${idx}-${item.original.slice(0, 24)}`}
-                className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800"
+                className="overflow-hidden break-words rounded-xl border border-zinc-200 dark:border-zinc-800"
               >
                 <div className="grid md:grid-cols-2">
                   {/* Mevcut Hali */}
-                  <div className="border-b border-zinc-200 bg-rose-50/60 p-4 md:border-r md:border-b-0 dark:border-zinc-800 dark:bg-rose-950/20">
+                  <div className="border-b border-zinc-200 bg-rose-50/60 p-3.5 sm:p-4 md:border-r md:border-b-0 dark:border-zinc-800 dark:bg-rose-950/20">
                     <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300">
                       <span className="inline-flex h-4 w-4 items-center justify-center rounded bg-rose-200/80 font-mono text-[11px] dark:bg-rose-900/60">
                         -
@@ -62,8 +62,8 @@ export function BulletDiffList({ rewrites }: BulletDiffListProps) {
                   </div>
 
                   {/* Önerilen Hali */}
-                  <div className="bg-emerald-50/60 p-4 dark:bg-emerald-950/20">
-                    <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <div className="bg-emerald-50/60 p-3.5 sm:p-4 dark:bg-emerald-950/20">
+                    <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                         <span className="inline-flex h-4 w-4 items-center justify-center rounded bg-emerald-200/80 font-mono text-[11px] dark:bg-emerald-900/60">
                           +
@@ -73,7 +73,7 @@ export function BulletDiffList({ rewrites }: BulletDiffListProps) {
                       <button
                         type="button"
                         onClick={() => handleCopy(item.improved, idx)}
-                        className="rounded-md border border-emerald-300 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-50 dark:border-emerald-700 dark:bg-zinc-900 dark:text-emerald-300 dark:hover:bg-emerald-950"
+                        className="min-h-[34px] shrink-0 rounded-md border border-emerald-300 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-50 dark:border-emerald-700 dark:bg-zinc-900 dark:text-emerald-300 dark:hover:bg-emerald-950"
                       >
                         {copied ? 'Kopyalandı ✓' : 'Kopyala'}
                       </button>

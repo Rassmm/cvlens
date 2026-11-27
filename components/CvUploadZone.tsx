@@ -83,7 +83,7 @@ export function CvUploadZone({ file, onFileChange, disabled }: CvUploadZoneProps
       />
 
       {file ? (
-        <div className="flex min-h-[188px] flex-col justify-between rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 dark:border-indigo-500/30 dark:bg-indigo-950/20">
+        <div className="flex min-h-[140px] flex-col justify-between gap-3 rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 sm:min-h-[188px] dark:border-indigo-500/30 dark:bg-indigo-950/20">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white">
               <svg
@@ -117,7 +117,7 @@ export function CvUploadZone({ file, onFileChange, disabled }: CvUploadZoneProps
               type="button"
               disabled={disabled}
               onClick={() => inputRef.current?.click()}
-              className="text-xs font-medium text-indigo-700 hover:text-indigo-800 disabled:opacity-50 dark:text-indigo-300 dark:hover:text-indigo-200"
+              className="min-h-[36px] text-xs font-medium text-indigo-700 hover:text-indigo-800 disabled:opacity-50 dark:text-indigo-300 dark:hover:text-indigo-200"
             >
               Farklı PDF seç
             </button>
@@ -125,7 +125,7 @@ export function CvUploadZone({ file, onFileChange, disabled }: CvUploadZoneProps
               type="button"
               disabled={disabled}
               onClick={clearFile}
-              className="rounded-md border border-zinc-300 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="min-h-[36px] rounded-md border border-zinc-300 bg-white px-3 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
             >
               Kaldır
             </button>
@@ -148,7 +148,7 @@ export function CvUploadZone({ file, onFileChange, disabled }: CvUploadZoneProps
               handleCandidateFile(event.dataTransfer.files?.[0]);
             }
           }}
-          className={`flex min-h-[188px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
+          className={`flex min-h-[140px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-4 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[188px] sm:p-6 ${
             dragging
               ? 'border-indigo-500 bg-indigo-50/70 dark:border-indigo-400 dark:bg-indigo-950/30'
               : 'border-zinc-300 bg-zinc-50/70 hover:border-indigo-400 hover:bg-zinc-100/70 dark:border-zinc-700 dark:bg-zinc-900/40 dark:hover:border-indigo-500/60 dark:hover:bg-zinc-900'

@@ -293,11 +293,11 @@ export function CoverLetterWorkspace() {
     <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
       <SiteHeader />
 
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-7xl space-y-6 px-3.5 py-5 sm:space-y-8 sm:px-6 sm:py-8">
         {/* Girdi ve Özelleştirme Formu */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+          className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 pb-4 dark:border-zinc-800">
             <div>
@@ -386,7 +386,7 @@ export function CoverLetterWorkspace() {
             </div>
 
             <div className="flex flex-col gap-2 lg:col-span-7">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="cl-job-description"
                   className="text-sm font-medium text-zinc-800 dark:text-zinc-200"
@@ -553,17 +553,17 @@ export function CoverLetterWorkspace() {
             </div>
           )}
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+          <div className="mt-5 flex flex-col-reverse gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between dark:border-zinc-800">
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
               CV&apos;nizdeki gerçek proje ve metriklerden klişesiz başvuru mektubu üretilir.
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
               <button
                 type="button"
                 disabled={generating}
                 onClick={handleReset}
-                className="rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Temizle
               </button>
@@ -571,7 +571,7 @@ export function CoverLetterWorkspace() {
               <button
                 type="submit"
                 disabled={!canGenerate}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
               >
                 {generating && (
                   <span
@@ -593,7 +593,7 @@ export function CoverLetterWorkspace() {
         {result && letter && (
           <div ref={studioRef} className="space-y-6 scroll-mt-20">
             {/* Canlı Durum, Ton Geçişi & Dışa Aktarma Çubuğu */}
-            <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <section className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-5 dark:border-zinc-800 dark:bg-zinc-900">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
@@ -650,25 +650,25 @@ export function CoverLetterWorkspace() {
                 </div>
 
                 {/* Dışa Aktarma Butonları */}
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2.5">
                   <button
                     type="button"
                     onClick={handlePdfClick}
-                    className="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-700"
+                    className="col-span-2 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-700 sm:col-span-1"
                   >
                     <span>A4 PDF İndir</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => downloadCoverLetterMarkdown(letter)}
-                    className="rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                    className="min-h-[38px] rounded-xl border border-zinc-300 bg-white px-3 py-2 text-center text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 sm:px-3.5 sm:py-2.5 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                   >
-                    Markdown (.md) İndir
+                    Markdown (.md)
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleCopyPlainText()}
-                    className="rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                    className="min-h-[38px] rounded-xl border border-zinc-300 bg-white px-3 py-2 text-center text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 sm:px-3.5 sm:py-2.5 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                   >
                     {copiedPlainText ? 'Kopyalandı ✓' : 'Metni Kopyala'}
                   </button>
@@ -746,14 +746,14 @@ export function CoverLetterWorkspace() {
               </section>
             )}
 
-            {/* Mobil Sekme Geçişi */}
-            <div className="flex gap-2 lg:hidden">
+            {/* Yapışkan Mobil Sekme Geçişi */}
+            <div className="sticky top-[57px] z-20 -mx-3.5 flex gap-2 border-b border-zinc-200/80 bg-zinc-50/95 px-3.5 py-2 backdrop-blur-sm lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95">
               <button
                 type="button"
                 onClick={() => setMobilePane('editor')}
-                className={`flex-1 rounded-xl py-2.5 text-xs font-semibold ${
+                className={`min-h-[40px] flex-1 rounded-xl py-2 text-xs font-semibold transition-colors ${
                   mobilePane === 'editor'
-                    ? 'bg-amber-600 text-white'
+                    ? 'bg-amber-600 text-white shadow-xs'
                     : 'border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
                 }`}
               >
@@ -762,9 +762,9 @@ export function CoverLetterWorkspace() {
               <button
                 type="button"
                 onClick={() => setMobilePane('preview')}
-                className={`flex-1 rounded-xl py-2.5 text-xs font-semibold ${
+                className={`min-h-[40px] flex-1 rounded-xl py-2 text-xs font-semibold transition-colors ${
                   mobilePane === 'preview'
-                    ? 'bg-amber-600 text-white'
+                    ? 'bg-amber-600 text-white shadow-xs'
                     : 'border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
                 }`}
               >

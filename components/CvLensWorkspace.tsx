@@ -191,20 +191,20 @@ export function CvLensWorkspace() {
         rightSlot={
           <a
             href="#history-panel"
-            className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="inline-flex min-h-[38px] items-center rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 sm:px-3 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             Geçmiş ({history.length})
           </a>
         }
       />
 
-      <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-6xl space-y-6 px-3.5 py-5 sm:space-y-8 sm:px-6 sm:py-8">
         {/* Girdi Formu */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+          className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
         >
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid gap-5 sm:gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <CvUploadZone
                 file={file}
@@ -214,7 +214,7 @@ export function CvLensWorkspace() {
             </div>
 
             <div className="flex flex-col gap-2 lg:col-span-7">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="job-description"
                   className="text-sm font-medium text-zinc-800 dark:text-zinc-200"
@@ -244,13 +244,13 @@ export function CvLensWorkspace() {
 
               <textarea
                 id="job-description"
-                rows={8}
+                rows={7}
                 disabled={analyzing}
                 maxLength={JD_MAX_CHARS}
                 value={jobDescription}
                 onChange={(event) => setJobDescription(event.target.value)}
                 placeholder="Hedef iş ilanının gereksinimlerini ve sorumluluklarını buraya yapıştırın (en az 100 karakter)..."
-                className="min-h-[188px] w-full resize-y rounded-xl border border-zinc-300 bg-zinc-50/50 p-3.5 text-sm leading-relaxed text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:bg-white focus:outline-none disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950/40 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-indigo-400 dark:focus:bg-zinc-950"
+                className="min-h-[160px] w-full resize-y rounded-xl border border-zinc-300 bg-zinc-50/50 p-3.5 text-sm leading-relaxed text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:bg-white focus:outline-none disabled:opacity-60 sm:min-h-[188px] dark:border-zinc-700 dark:bg-zinc-950/40 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-indigo-400 dark:focus:bg-zinc-950"
               />
             </div>
           </div>
@@ -264,17 +264,17 @@ export function CvLensWorkspace() {
             </div>
           )}
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+          <div className="mt-5 flex flex-col-reverse gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between dark:border-zinc-800">
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Minimum {JD_MIN_CHARS} karakter ilan metni gerekir. PDF metni sunucuda işlenir.
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
               <button
                 type="button"
                 disabled={analyzing}
                 onClick={handleReset}
-                className="rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Temizle
               </button>
@@ -282,7 +282,7 @@ export function CvLensWorkspace() {
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
               >
                 {analyzing && (
                   <span
@@ -304,7 +304,7 @@ export function CvLensWorkspace() {
             <ScoreBreakdown result={result} />
 
             {/* CV Düzenleyiciye Aktarım Kartı */}
-            <section className="flex flex-col justify-between gap-4 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-white to-indigo-50/70 p-5 shadow-xs sm:flex-row sm:items-center dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-zinc-900 dark:to-indigo-950/30">
+            <section className="flex flex-col justify-between gap-4 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-white to-indigo-50/70 p-4 shadow-xs sm:flex-row sm:items-center sm:p-5 dark:border-emerald-800/60 dark:from-emerald-950/40 dark:via-zinc-900 dark:to-indigo-950/30">
               <div className="space-y-1">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                   <span className="rounded-full bg-emerald-100 px-2 py-0.5 dark:bg-emerald-900/70">
@@ -324,11 +324,11 @@ export function CvLensWorkspace() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => handleHandoffTo('/tailor')}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
+                  className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 sm:w-auto"
                 >
                   <span>
                     {extractedCv ? "CV Düzenleyici'de Aç" : 'Düzenleyiciye Git'}
@@ -338,7 +338,7 @@ export function CvLensWorkspace() {
                 <button
                   type="button"
                   onClick={() => handleHandoffTo('/cover-letter')}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-700"
+                  className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-700 sm:w-auto"
                 >
                   <span>Ön Yazı Oluştur</span>
                   <span aria-hidden="true">→</span>
@@ -346,7 +346,7 @@ export function CvLensWorkspace() {
                 <button
                   type="button"
                   onClick={() => handleHandoffTo('/interview-prep')}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-700"
+                  className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-700 sm:w-auto"
                 >
                   <span>Mülakat Simülasyonu</span>
                   <span aria-hidden="true">→</span>

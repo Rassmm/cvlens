@@ -107,14 +107,14 @@ export function ScoreBreakdown({ result }: ScoreBreakdownProps) {
   ];
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-5 sm:space-y-6">
       {/* Üst Özet Kartı */}
-      <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center">
+      <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-center">
           {/* SVG Dairesel Skor Halkası */}
-          <div className="flex shrink-0 items-center gap-5">
-            <div className="relative h-32 w-32">
-              <svg className="h-32 w-32 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+          <div className="flex shrink-0 items-center gap-4 sm:gap-5">
+            <div className="relative h-24 w-24 sm:h-32 sm:w-32">
+              <svg className="h-24 w-24 -rotate-90 sm:h-32 sm:w-32" viewBox="0 0 120 120" aria-hidden="true">
                 <circle
                   cx="60"
                   cy="60"
@@ -136,10 +136,10 @@ export function ScoreBreakdown({ result }: ScoreBreakdownProps) {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className={`text-3xl font-bold tracking-tight ${tone.text}`}>
+                <span className={`text-2xl font-bold tracking-tight sm:text-3xl ${tone.text}`}>
                   {result.totalScore}
                 </span>
-                <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                <span className="text-[11px] font-medium text-zinc-500 sm:text-xs dark:text-zinc-400">
                   / 100
                 </span>
               </div>
@@ -195,8 +195,8 @@ export function ScoreBreakdown({ result }: ScoreBreakdownProps) {
       {/* 2 Sütunlu Şeffaf Kırılım */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Sol Sütun: Deterministik Katman (%40) */}
-        <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <div>
               <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
                 Deterministik Katman
@@ -205,7 +205,7 @@ export function ScoreBreakdown({ result }: ScoreBreakdownProps) {
                 Kural tabanlı, tekrarlanabilir kontrol (%{detWeightPct} ağırlık)
               </p>
             </div>
-            <span className="rounded-lg bg-indigo-50 px-3 py-1 text-sm font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+            <span className="shrink-0 rounded-lg bg-indigo-50 px-3 py-1 text-sm font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
               {result.deterministic.score} / 100
             </span>
           </div>
@@ -215,7 +215,7 @@ export function ScoreBreakdown({ result }: ScoreBreakdownProps) {
               const barTone = getScoreTone(bar.score);
               return (
                 <div key={bar.label} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
                     <span className="font-medium text-zinc-800 dark:text-zinc-200">
                       {bar.label}{' '}
                       <span className="text-zinc-400 dark:text-zinc-500">
@@ -307,8 +307,8 @@ export function ScoreBreakdown({ result }: ScoreBreakdownProps) {
         </div>
 
         {/* Sağ Sütun: Semantik Katman (%60) */}
-        <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <div>
               <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
                 Semantik Katman
@@ -317,7 +317,7 @@ export function ScoreBreakdown({ result }: ScoreBreakdownProps) {
                 Gemini Flash anlamsal değerlendirme (%{semWeightPct} ağırlık)
               </p>
             </div>
-            <span className="rounded-lg bg-indigo-50 px-3 py-1 text-sm font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+            <span className="shrink-0 rounded-lg bg-indigo-50 px-3 py-1 text-sm font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
               {result.semantic.score} / 100
             </span>
           </div>
@@ -330,7 +330,7 @@ export function ScoreBreakdown({ result }: ScoreBreakdownProps) {
                   key={dim.label}
                   className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-950/40"
                 >
-                  <div className="mb-1.5 flex items-center justify-between text-xs">
+                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1 text-xs">
                     <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                       {dim.label}{' '}
                       <span className="font-normal text-zinc-400 dark:text-zinc-500">

@@ -255,11 +255,11 @@ export function InterviewSimulatorWorkspace() {
     <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
       <SiteHeader />
 
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-7xl space-y-6 px-3.5 py-5 sm:space-y-8 sm:px-6 sm:py-8">
         {/* Kurulum Formu */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+          className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 pb-4 dark:border-zinc-800">
             <div>
@@ -348,7 +348,7 @@ export function InterviewSimulatorWorkspace() {
             </div>
 
             <div className="flex flex-col gap-2 lg:col-span-7">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="interview-job-description"
                   className="text-sm font-medium text-zinc-800 dark:text-zinc-200"
@@ -395,7 +395,7 @@ export function InterviewSimulatorWorkspace() {
               <span className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                 Mülakat Odak Modu
               </span>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
                 {FOCUS_OPTIONS.map((opt) => {
                   const selected = focusMode === opt.value;
                   return (
@@ -436,7 +436,7 @@ export function InterviewSimulatorWorkspace() {
                         type="button"
                         disabled={generating}
                         onClick={() => setDifficulty(opt.value)}
-                        className={`rounded-xl border px-2 py-2.5 text-center text-xs font-semibold transition-colors ${
+                        className={`min-h-[42px] rounded-xl border px-1.5 py-2 text-center text-[11px] font-semibold leading-tight transition-colors sm:px-2 sm:text-xs ${
                           selected
                             ? 'border-violet-500 bg-violet-600 text-white'
                             : 'border-zinc-200 bg-zinc-50/60 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950/40 dark:text-zinc-300'
@@ -529,18 +529,18 @@ export function InterviewSimulatorWorkspace() {
             </div>
           )}
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+          <div className="mt-5 flex flex-col-reverse gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between dark:border-zinc-800">
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Sorular yalnızca CV&apos;nizdeki projeler ve ilandaki gerçek gereksinimlere göre
               üretilir; sahte deneyim uydurulmaz.
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
               <button
                 type="button"
                 disabled={generating}
                 onClick={handleReset}
-                className="rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-50 sm:w-auto dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Temizle
               </button>
@@ -548,7 +548,7 @@ export function InterviewSimulatorWorkspace() {
               <button
                 type="submit"
                 disabled={!canGenerate}
-                className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
               >
                 {generating && (
                   <span
