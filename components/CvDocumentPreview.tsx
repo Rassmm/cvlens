@@ -1,10 +1,11 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import type { CvDocumentLanguage, TailoredCvDocument } from '@/types/tailor';
+import type { CvDocumentLanguage, CvTemplateId, TailoredCvDocument } from '@/types/tailor';
 
 interface CvDocumentPreviewProps {
   doc: TailoredCvDocument;
+  template?: CvTemplateId;
 }
 
 const HEADINGS_BY_LANG: Record<
@@ -15,6 +16,7 @@ const HEADINGS_BY_LANG: Record<
     projects: string;
     skills: string;
     education: string;
+    languages: string;
     certifications: string;
   }
 > = {
@@ -24,6 +26,7 @@ const HEADINGS_BY_LANG: Record<
     projects: 'PROJELER',
     skills: 'YETENEKLER',
     education: 'EĞİTİM',
+    languages: 'YABANCI DİLLER',
     certifications: 'SERTİFİKALAR',
   },
   en: {
@@ -32,6 +35,7 @@ const HEADINGS_BY_LANG: Record<
     projects: 'PROJECTS',
     skills: 'SKILLS',
     education: 'EDUCATION',
+    languages: 'LANGUAGES',
     certifications: 'CERTIFICATIONS',
   },
 };
@@ -58,8 +62,9 @@ function renderWithPlaceholders(text: string): ReactNode {
 }
 
 /** Tek sütunlu, beyaz A4 ATS özgeçmiş canlı önizlemesi */
-export function CvDocumentPreview({ doc }: CvDocumentPreviewProps) {
+export function CvDocumentPreview({ doc, template = 'classic' }: CvDocumentPreviewProps) {
   const headings = HEADINGS_BY_LANG[doc.language] ?? HEADINGS_BY_LANG.tr;
+  const isModern = template === 'modern';
 
   const contactItems = [
     doc.contact.email,
@@ -79,7 +84,18 @@ export function CvDocumentPreview({ doc }: CvDocumentPreviewProps) {
     }))
     .filter((group) => group.items.length > 0);
 
+  const visibleLanguages = (doc.languages ?? [])
+    .map((item) => ({
+      language: item.language.trim(),
+      level: item.level.trim(),
+    }))
+    .filter((item) => item.language.length > 0);
+
   const visibleCerts = doc.certifications.map((c) => c.trim()).filter(Boolean);
+
+  const sectionHeadingClass = isModern
+    ? 'border-b border-indigo-200 pb-1 text-xs font-bold tracking-wider text-indigo-950'
+    : 'border-b border-zinc-300 pb-1 text-xs font-bold tracking-wider text-zinc-900';
 
   return (
     <div className="rounded-2xl border border-zinc-200 bg-zinc-100/80 p-3 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900/70">
@@ -88,19 +104,33 @@ export function CvDocumentPreview({ doc }: CvDocumentPreviewProps) {
           Canlı A4 ATS Önizleme
         </span>
         <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700">
-          Tek Sütun · {doc.language.toUpperCase()}
+          {isModern ? 'Modern' : 'Klasik'} · {doc.language.toUpperCase()}
         </span>
       </div>
 
       {/* Gerçek beyaz kağıt yüzeyi (karanlık modda dahi PDF çıktısını doğru yansıtır) */}
       <article className="mx-auto max-w-[760px] rounded-lg bg-white p-6 text-[13px] leading-relaxed text-zinc-900 shadow-md ring-1 ring-zinc-200 sm:p-8">
         {/* Başlık ve İletişim */}
-        <header className="border-b-2 border-zinc-900 pb-3">
-          <h2 className="text-xl font-bold tracking-tight text-zinc-900">
+        <header
+          className={
+            isModern
+              ? 'border-b-2 border-indigo-800 border-l-4 border-l-indigo-600 pl-3.5 pb-3'
+              : 'border-b-2 border-zinc-900 pb-3'
+          }
+        >
+          <h2
+            className={`text-xl font-bold tracking-tight ${
+              isModern ? 'text-indigo-950' : 'text-zinc-900'
+            }`}
+          >
             {doc.contact.fullName.trim() || 'Ad Soyad'}
           </h2>
           {doc.contact.headline.trim() && (
-            <p className="mt-0.5 text-sm font-semibold text-zinc-700">
+            <p
+              className={`mt-0.5 text-sm font-semibold ${
+                isModern ? 'text-indigo-700' : 'text-zinc-700'
+              }`}
+            >
               {doc.contact.headline.trim()}
             </p>
           )}
@@ -119,7 +149,7 @@ export function CvDocumentPreview({ doc }: CvDocumentPreviewProps) {
         {/* Özet */}
         {doc.summary.trim() && (
           <section className="mt-4">
-            <h3 className="border-b border-zinc-300 pb-1 text-xs font-bold tracking-wider text-zinc-900">
+            <h3 className={sectionHeadingClass}>
               {headings.summary}
             </h3>
             <p className="mt-2 text-zinc-800">{renderWithPlaceholders(doc.summary.trim())}</p>
@@ -129,7 +159,7 @@ export function CvDocumentPreview({ doc }: CvDocumentPreviewProps) {
         {/* Deneyim */}
         {doc.experience.length > 0 && (
           <section className="mt-4">
-            <h3 className="border-b border-zinc-300 pb-1 text-xs font-bold tracking-wider text-zinc-900">
+            <h3 className={sectionHeadingClass}>
               {headings.experience}
             </h3>
             <div className="mt-2.5 space-y-3">
@@ -166,7 +196,7 @@ export function CvDocumentPreview({ doc }: CvDocumentPreviewProps) {
         {/* Projeler */}
         {doc.projects.length > 0 && (
           <section className="mt-4">
-            <h3 className="border-b border-zinc-300 pb-1 text-xs font-bold tracking-wider text-zinc-900">
+            <h3 className={sectionHeadingClass}>
               {headings.projects}
             </h3>
             <div className="mt-2.5 space-y-3">
@@ -206,7 +236,7 @@ export function CvDocumentPreview({ doc }: CvDocumentPreviewProps) {
         {/* Yetenekler */}
         {visibleSkills.length > 0 && (
           <section className="mt-4">
-            <h3 className="border-b border-zinc-300 pb-1 text-xs font-bold tracking-wider text-zinc-900">
+            <h3 className={sectionHeadingClass}>
               {headings.skills}
             </h3>
             <div className="mt-2 space-y-1 text-zinc-800">
@@ -227,7 +257,7 @@ export function CvDocumentPreview({ doc }: CvDocumentPreviewProps) {
         {/* Eğitim */}
         {doc.education.length > 0 && (
           <section className="mt-4">
-            <h3 className="border-b border-zinc-300 pb-1 text-xs font-bold tracking-wider text-zinc-900">
+            <h3 className={sectionHeadingClass}>
               {headings.education}
             </h3>
             <div className="mt-2 space-y-2">
@@ -255,10 +285,27 @@ export function CvDocumentPreview({ doc }: CvDocumentPreviewProps) {
           </section>
         )}
 
+        {/* Yabancı Diller */}
+        {visibleLanguages.length > 0 && (
+          <section className="mt-4">
+            <h3 className={sectionHeadingClass}>
+              {headings.languages}
+            </h3>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-zinc-800">
+              {visibleLanguages.map((lang, idx) => (
+                <p key={`${idx}-${lang.language}`}>
+                  <strong className="font-semibold text-zinc-900">{lang.language}</strong>
+                  {lang.level ? ` (${lang.level})` : ''}
+                </p>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Sertifikalar */}
         {visibleCerts.length > 0 && (
           <section className="mt-4">
-            <h3 className="border-b border-zinc-300 pb-1 text-xs font-bold tracking-wider text-zinc-900">
+            <h3 className={sectionHeadingClass}>
               {headings.certifications}
             </h3>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-zinc-800">

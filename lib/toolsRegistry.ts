@@ -1,5 +1,5 @@
 export type CvLensToolStatus = 'active' | 'coming_soon';
-export type CvLensToolAccent = 'indigo' | 'emerald' | 'amber' | 'violet';
+export type CvLensToolAccent = 'sky' | 'indigo' | 'emerald' | 'amber' | 'violet';
 
 /** CVLens modül merkezinde yer alan araç/özellik tanımı */
 export interface CvLensToolItem {
@@ -20,6 +20,23 @@ export interface CvLensToolItem {
  * Yeni bir modül eklendiğinde buraya yeni bir kayıt eklenmesi Landing Page ve üst menüyü günceller.
  */
 export const CVLENS_TOOLS: CvLensToolItem[] = [
+  {
+    id: 'create',
+    href: '/create',
+    title: 'AI CV Oluşturucu',
+    navLabel: 'CV Oluştur',
+    badge: 'Yeni · Sıfırdan CV',
+    description:
+      'Henüz hazır CV’si olmayan öğrenciler ve tüm meslekler için ham bilgilerinizi profesyonel CV’ye dönüştürür; cümleleri güzelleştirir ve sizi öne çıkaracak özel koçluk tiyoları verir.',
+    highlights: [
+      'Günlük dille girilen notları profesyonel ve etkileyici CV maddelerine çevirir',
+      '"Bu becerinde şunu belirt" & bölüm bazlı AI koçluk tiyoları',
+      'Klasik ATS / Modern şablon, TR/EN dil ve diğer modüllere tek tık aktarım',
+    ],
+    ctaLabel: 'Sıfırdan CV Oluştur',
+    status: 'active',
+    accent: 'sky',
+  },
   {
     id: 'analyze',
     href: '/analyze',

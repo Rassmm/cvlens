@@ -35,11 +35,11 @@ export function SiteHeader({ rightSlot }: SiteHeaderProps) {
 
           <nav
             aria-label="Ana gezinme"
-            className="hidden items-center gap-1 rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-1 md:flex dark:border-zinc-800 dark:bg-zinc-900/70"
+            className="hidden items-center gap-1 rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-1 lg:flex dark:border-zinc-800 dark:bg-zinc-900/70"
           >
             <Link
               href="/"
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
                 pathname === '/'
                   ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-50'
                   : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
@@ -53,15 +53,15 @@ export function SiteHeader({ rightSlot }: SiteHeaderProps) {
                 <Link
                   key={tool.id}
                   href={tool.href}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
                     isActive
                       ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-50'
                       : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                   }`}
                 >
                   <span>{tool.navLabel}</span>
-                  {tool.id === 'interview-prep' && (
-                    <span className="rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-semibold text-violet-800 dark:bg-violet-950 dark:text-violet-300">
+                  {tool.id === 'create' && (
+                    <span className="rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-semibold text-sky-800 dark:bg-sky-950 dark:text-sky-300">
                       Yeni
                     </span>
                   )}
@@ -73,7 +73,7 @@ export function SiteHeader({ rightSlot }: SiteHeaderProps) {
 
         <div className="flex items-center gap-2">
           {rightSlot}
-          <div className="flex flex-wrap items-center gap-1 md:hidden">
+          <div className="flex flex-wrap items-center gap-1 lg:hidden">
             {activeTools.map((tool) => {
               const isActive = pathname === tool.href;
               return (

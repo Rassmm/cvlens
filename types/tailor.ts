@@ -49,6 +49,15 @@ export interface TailoredCvEducationItem {
   details: string;
 }
 
+/** Yapılandırılmış CV yabancı dil kalemi */
+export interface TailoredCvLanguageItem {
+  language: string;
+  level: string;
+}
+
+/** Tek sütunlu A4 CV görsel şablon seçeneği */
+export type CvTemplateId = 'classic' | 'modern';
+
 /** İnteraktif editör ve ATS PDF motorunun ortak CV belge modeli */
 export interface TailoredCvDocument {
   language: CvDocumentLanguage;
@@ -59,6 +68,7 @@ export interface TailoredCvDocument {
   skillCategories: TailoredCvSkillCategory[];
   education: TailoredCvEducationItem[];
   certifications: string[];
+  languages?: TailoredCvLanguageItem[];
 }
 
 /** AI uyarlama sırasında yapılan değişikliğin gerekçeli özeti */

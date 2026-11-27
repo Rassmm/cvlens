@@ -8,39 +8,44 @@
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_%2B_RLS-3ecf8e?logo=supabase&logoColor=white)](https://supabase.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-**CVLens**, PDF formatındaki özgeçmişleri hedef iş ilanlarıyla (Job Description) **hibrit puanlama motoru** (`%40` deterministik kurallar + `%60` Gemini Structured Output) üzerinden kıyaslayan; ardından aynı oturumu devralarak **sıfır halüsinasyonlu CV uyarlama**, **kanıt odaklı ön yazı üretimi** ve **canlı teknik mülakat simülasyonu** sunan uçtan uca bir **Full-Stack & Applied AI** kariyer platformudur.
+**CVLens**, PDF formatındaki özgeçmişleri hedef iş ilanlarıyla (Job Description) **hibrit puanlama motoru** (`%40` deterministik kurallar + `%60` Gemini Structured Output) üzerinden kıyaslayan; bunun yanında henüz CV'si olmayan kullanıcılar için **sıfırdan AI CV oluşturucu + koçluk tiyoları**, **sıfır halüsinasyonlu CV uyarlama**, **kanıt odaklı ön yazı üretimi** ve **canlı teknik mülakat simülasyonu** sunan uçtan uca bir **Full-Stack & Applied AI** kariyer platformudur.
 
-> **English Summary:** CVLens is an end-to-end Applied AI career & ATS workbench built with Next.js 16 (App Router), React 19, TypeScript, Google Gemini (`@google/genai` Structured Output), `unpdf`, and Supabase. Rather than relying on an opaque LLM score, it blends a deterministic rule engine (40%: ~120 aliased tech keywords, metric density, structure/embedded PDF links) with independent Gemini semantic sub-dimensions (60%), and carries the session seamlessly into zero-hallucination CV tailoring (`[%X]` metric placeholders), evidence-mapped cover letter generation, and a live technical/STAR interview simulator with real-time answer scoring.
+> **English Summary:** CVLens is an end-to-end Applied AI career & ATS workbench built with Next.js 16 (App Router), React 19, TypeScript, Google Gemini (`@google/genai` Structured Output), `unpdf`, and Supabase. It starts with an AI CV Builder (`/create`) for students and professionals across all fields—turning casual user notes into polished, hallucination-free resumes with proactive section coaching and skill-differentiation tips—and connects seamlessly into a hybrid ATS analyzer (40% deterministic + 60% Gemini), CV tailoring, cover letter studio, and live technical/STAR interview simulator.
 
 ---
 
 ## Temel Modüller ve Özellikler
 
 ### 1. Modüler Ürün Merkezi (`/`)
-* [`lib/toolsRegistry.ts`](./lib/toolsRegistry.ts) üzerinden tüm aktif modüllerin tek noktadan yönetildiği ana sayfa, 2x2 araç merkezi, canlı skor etki önizlemesi ve 4 adımlı iş akışı rehberi.
+* [`lib/toolsRegistry.ts`](./lib/toolsRegistry.ts) üzerinden tüm aktif modüllerin tek noktadan yönetildiği ana sayfa, araç merkezi, canlı skor etki önizlemesi ve 5 adımlı iş akışı rehberi.
 
-### 2. Hibrit CV ↔ İlan Analizi (`/analyze`)
+### 2. Sıfırdan AI CV Oluşturucu & Koçluk Stüdyosu (`/create`)
+* **Öğrenciler & Tüm Meslekler İçin 5 Adımlı Sihirbaz:** Opsiyonel hedef pozisyon/sektör seçimi, deneyim şartı olmadan (okul projeleri, kulüp faaliyetleri, yabancı diller ve sertifikalarla) günlük cümlelerden CV oluşturma.
+* **AI Cümle Güçlendirme & Hibrit Koçluk (`POST /api/build-cv` & `POST /api/build-cv/enhance`):** Ham notları profesyonel aksiyon maddelerine dönüştürür; bölüm bazlı *"böyle olsa daha iyi olurdu"* tiyoları ve *"bu becerinde şunu belirt"* öne çıkarma rehberi üretir. Editör içinde istenilen bölüm tek tıkla AI ile yeniden cilalanabilir.
+* **Klasik ATS / Modern Şablon & Aktarım:** Tek sütunlu Klasik ATS ve Modern A4 şablonları, Türkçe UTF-8 PDF / Markdown çıktısı ve tek tıkla `/tailor`, `/cover-letter`, `/interview-prep` modüllerine oturum aktarımı.
+
+### 3. Hibrit CV ↔ İlan Analizi (`/analyze`)
 * **Sunucu Tarafı PDF Ayrıştırma:** `unpdf` ile PDF dosyalarından hem düz metni hem de ikonların arkasına gizlenmiş gömülü bağlantıları (LinkedIn, GitHub) çıkarır; `%PDF-` dosya imzası ve 5 MB boyut doğrulaması uygular.
 * **Hibrit Puanlama Motoru (%40 + %60):** Tekrarlanabilir kural tabanlı skorla (`%40`) Gemini Flash'ın anlamsal alt boyut değerlendirmesini (`%60`) kod katmanında şeffaf biçimde birleştirir.
 * **Önceliklendirilmiş Eksik Anahtar Kelimeler:** İlandaki eksikleri **Kritik Eksikler (Must-Have)** ve **Artı Sağlayacaklar (Nice-to-Have)** olarak ayırır.
 * **Diff Görünümlü Madde Yeniden Yazımı:** Zayıf veya metrik içermeyen CV maddelerini tespit edip *"Mevcut Hali → Metrik Odaklı Önerilen Hali"* kartları ve tek tıkla kopyalama sunar.
 * **Supabase Geçmiş Paneli:** Tamamlanan analizleri RLS korumalı `public.analyses` tablosuna kaydeder (**ham CV metni veritabanına asla yazılmaz**).
 
-### 3. İlana Göre CV Düzenleyici Stüdyosu (`/tailor`)
+### 4. İlana Göre CV Düzenleyici Stüdyosu (`/tailor`)
 * **Gerçeğe Sadık AI Uyarlama (`POST /api/tailor`):** Adayın CV'sinde olmayan deneyimleri uydurmaz; eksik metrikler için `[%X]` / `[N ms]` yer tutucuları üretir.
 * **"Bende var, ekle" Akışı:** Analizden gelen eksik yetkinlikler kullanıcının onayıyla eklenir; canlı *Önce → Şimdi* deterministik ATS skoru anlık güncellenir.
 * **Çoklu Dışa Aktarım:** Bölüm bazlı interaktif editör, tek sütunlu vektörel Türkçe A4 ATS PDF yazdırma, Markdown (`.md`) ve düz metin çıktısı.
 
-### 4. İlana Özel Ön Yazı (Cover Letter) Stüdyosu (`/cover-letter`)
+### 5. İlana Özel Ön Yazı (Cover Letter) Stüdyosu (`/cover-letter`)
 * **Kanıt Eşleştirme (`POST /api/cover-letter`):** CV'deki somut başarıları ve onaylı yetkinlikleri hedef ilandaki problemlerle eşleştirir.
 * **Ton ve Dil Kontrolü:** *Kurumsal & Dengeli / İddialı & Etki Odaklı / Kısa & Öz* ton seçenekleri, TR/EN dil tercihi, canlı kelime sayacı, A4 PDF, Markdown ve e-posta kopyalama.
 
-### 5. Teknik Mülakat Simülatörü (`/interview-prep`)
+### 6. Teknik Mülakat Simülatörü (`/interview-prep`)
 * **Hedefli Soru Seti (`POST /api/interview-prep`):** CV projeleri, iş ilanı gereksinimleri ve eksik yetkinlik (gap) alanlarına göre teknik derinlik, sistem tasarımı, proje inceleme ve STAR soruları üretir (`Karma`, `Derin Teknik`, `Sistem Tasarımı`, `STAR` modları ve 3 zorluk seviyesi).
 * **Canlı AI Değerlendirme (`POST /api/interview-prep/evaluate`):** Yazdığınız cevabı 0–100 arası puanlar; yakalanan sinyalleri, eksik teknik noktaları, gelişim önerisini ve mülakatçının sorabileceği **takip sorusunu** anında döndürür.
 * **Hazırlık Rehberi Çıktısı:** Tüm sorular, güçlü cevap taslakları, kırmızı bayraklar ve puanlanan cevaplar A4 PDF veya Markdown (`.md`) olarak indirilebilir.
 
-### 6. Tekrarlanabilir Evaluation Aracı (`npm run eval`)
+### 7. Tekrarlanabilir Evaluation Aracı (`npm run eval`)
 * [`fixtures/evalCases.ts`](./fixtures/evalCases.ts) içindeki 5 farklı senaryo üzerinde JSON şema başarı oranını (`%`), skor tutarlılığını ve yanıt süresini (`ms`) ölçer.
 
 ---
@@ -49,6 +54,8 @@
 
 ```mermaid
 flowchart LR
+  CREATE["Sıfırdan CV Sihirbazı (/create)"] -->|"Ham Profil + Hedef"| BAPI["POST /api/build-cv & /enhance"]
+  BAPI -->|"CV + AI Koçluk Tiyoları"| HANDOFF["sessionStorage Oturum Aktarımı"]
   UI["Next.js 16 App Router Arayüzü"] -->|"PDF + İlan"| API["POST /api/analyze"]
   API -->|"Buffer Doğrulama"| PDF["unpdf Parser (Metin + Gömülü Linkler)"]
   PDF -->|"cvText, links, jdText"| DET["Deterministik Motor (%40)"]
@@ -56,7 +63,7 @@ flowchart LR
   DET -->|"Keywords / Metrics / Structure"| HYB["Hibrit Skorlayıcı"]
   GEM -->|"Doğrulanmış JSON (%60)"| HYB
   HYB -->|"Özet Analiz (Ham CV Yok)"| DB[("Supabase public.analyses + RLS")]
-  HYB -->|"extractedCv + Result"| HANDOFF["sessionStorage Oturum Aktarımı"]
+  HYB -->|"extractedCv + Result"| HANDOFF
   HANDOFF -->|"/tailor"| TAILOR["CV Düzenleyici & Canlı ATS"]
   HANDOFF -->|"/cover-letter"| COVER["Ön Yazı Stüdyosu"]
   HANDOFF -->|"/interview-prep"| INTERVIEW["Teknik Mülakat Simülatörü"]
@@ -121,6 +128,9 @@ CVLens/
 ├── app/
 │   ├── api/
 │   │   ├── analyze/route.ts               # PDF doğrulama + hibrit analiz + DB kaydı
+│   │   ├── build-cv/
+│   │   │   ├── route.ts                   # Sıfırdan AI CV + koçluk tiyoları üretimi
+│   │   │   └── enhance/route.ts           # Tekil bölüm AI güçlendirme
 │   │   ├── cover-letter/route.ts          # Kanıt odaklı ön yazı üretimi
 │   │   ├── history/route.ts               # Geçmiş analizleri listeleme
 │   │   ├── interview-prep/
@@ -129,12 +139,13 @@ CVLens/
 │   │   └── tailor/route.ts                # Gerçeğe sadık CV uyarlama
 │   ├── analyze/page.tsx                   # Hibrit CV ↔ İlan analiz sayfası
 │   ├── cover-letter/page.tsx              # İlana Özel Ön Yazı Stüdyosu
+│   ├── create/page.tsx                    # Sıfırdan AI CV Oluşturucu & Koçluk Stüdyosu
 │   ├── interview-prep/page.tsx            # Teknik Mülakat Simülatörü
 │   ├── tailor/page.tsx                    # İnteraktif CV Düzenleyici & ATS PDF stüdyosu
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx                           # Modüler Landing Page & Ürün Merkezi
-├── components/                            # Çalışma alanları, editörler, önizlemeler ve UI bileşenleri
+├── components/                            # Çalışma alanları, sihirbaz, koç paneli, editörler ve önizlemeler
 ├── docs/
 │   └── yapilanlar-ve-mimari.md            # Detaylı mimari notlar ve dosya haritası
 ├── fixtures/
@@ -142,9 +153,10 @@ CVLens/
 ├── lib/
 │   ├── constants.ts                       # %40/%60 ve alt boyut ağırlıkları
 │   ├── coverLetterSerializer.ts           # Ön yazı serileştirici ve A4 PDF motoru
-│   ├── cvTextSerializer.ts                # CV serileştirici, yer tutucu dedektörü ve A4 ATS PDF
+│   ├── cvTextSerializer.ts                # CV serileştirici, yer tutucu dedektörü ve Klasik/Modern A4 PDF
 │   ├── deterministicScorer.ts             # Anahtar kelime, metrik yoğunluğu, yapı motoru
 │   ├── geminiAnalyzer.ts                  # Analiz Structured Output şeması ve doğrulama
+│   ├── geminiBuilder.ts                   # Sıfırdan CV ve tekil bölüm güçlendirme Gemini istemcisi
 │   ├── geminiCoverLetter.ts               # Ön yazı Structured Output şeması ve doğrulama
 │   ├── geminiInterviewPrep.ts             # Mülakat oturumu ve canlı cevap puanlama istemcisi
 │   ├── geminiTailor.ts                    # CV uyarlama Structured Output şeması ve doğrulama
@@ -159,6 +171,7 @@ CVLens/
 │   └── utils.ts                           # Tailwind sınıf birleştirme yardımcısı
 ├── scripts/
 │   ├── eval.ts                            # 5 vakalık şema ve gecikme değerlendirme aracı
+│   ├── test-builder.ts                    # Sıfırdan CV oluşturucu birim + API doğrulama testleri
 │   ├── test-cover-letter.ts               # Ön yazı birim + şema + API testleri
 │   ├── test-deterministic.ts              # Deterministik motor + PDF parser testleri
 │   ├── test-hybrid.ts                     # Hibrit puanlama + canlı Gemini + API testleri
@@ -169,6 +182,7 @@ CVLens/
 │   └── schema.sql                         # Tablo, indeks ve RLS politikaları DDL
 ├── types/
 │   ├── analysis.ts
+│   ├── builder.ts
 │   ├── coverLetter.ts
 │   ├── interviewPrep.ts
 │   └── tailor.ts
@@ -213,6 +227,7 @@ Tarayıcıda `http://localhost:3000` adresini açın.
 ```bash
 npx tsc --noEmit --incremental false  # TypeScript tip kontrolü
 npm run lint                          # ESLint kontrolü
+npm run test:builder                  # Sıfırdan CV oluşturucu + koçluk API testleri
 npm run test:scorer                   # Deterministik puanlama + PDF parser testleri
 npm run test:hybrid                   # Hibrit puanlama + canlı Gemini + /api/analyze
 npm run test:tailor                   # CV uyarlama serileştirici + /api/tailor

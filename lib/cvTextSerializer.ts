@@ -1,4 +1,4 @@
-import type { CvDocumentLanguage, TailoredCvDocument } from '@/types/tailor';
+import type { CvDocumentLanguage, CvTemplateId, TailoredCvDocument } from '@/types/tailor';
 
 interface SectionLabels {
   summary: string;
@@ -6,6 +6,7 @@ interface SectionLabels {
   projects: string;
   skills: string;
   education: string;
+  languages: string;
   certifications: string;
 }
 
@@ -16,6 +17,7 @@ const SECTION_LABELS_BY_LANG: Record<CvDocumentLanguage, SectionLabels> = {
     projects: 'PROJELER',
     skills: 'YETENEKLER',
     education: 'EĞİTİM',
+    languages: 'YABANCI DİLLER',
     certifications: 'SERTİFİKALAR',
   },
   en: {
@@ -24,6 +26,7 @@ const SECTION_LABELS_BY_LANG: Record<CvDocumentLanguage, SectionLabels> = {
     projects: 'PROJECTS',
     skills: 'SKILLS',
     education: 'EDUCATION',
+    languages: 'LANGUAGES',
     certifications: 'CERTIFICATIONS',
   },
 };
@@ -168,6 +171,18 @@ export function serializeCvToPlainText(doc: TailoredCvDocument): string {
     }
   }
 
+  // Yabancı Diller
+  const cleanLanguages = (doc.languages ?? [])
+    .map((l) => ({ language: l.language.trim(), level: l.level.trim() }))
+    .filter((l) => l.language);
+  if (cleanLanguages.length > 0) {
+    blocks.push(
+      `${labels.languages}\n${cleanLanguages
+        .map((l) => (l.level ? `• ${l.language}: ${l.level}` : `• ${l.language}`))
+        .join('\n')}`,
+    );
+  }
+
   // Sertifikalar
   const cleanCerts = doc.certifications.map((c) => c.trim()).filter(Boolean);
   if (cleanCerts.length > 0) {
@@ -282,6 +297,17 @@ export function serializeCvToMarkdown(doc: TailoredCvDocument): string {
     sections.push(eduChunks.join('\n\n'));
   }
 
+  const cleanLanguages = (doc.languages ?? [])
+    .map((l) => ({ language: l.language.trim(), level: l.level.trim() }))
+    .filter((l) => l.language);
+  if (cleanLanguages.length > 0) {
+    sections.push(
+      `## ${labels.languages}\n\n${cleanLanguages
+        .map((l) => (l.level ? `- **${l.language}:** ${l.level}` : `- ${l.language}`))
+        .join('\n')}`,
+    );
+  }
+
   const cleanCerts = doc.certifications.map((c) => c.trim()).filter(Boolean);
   if (cleanCerts.length > 0) {
     sections.push(
@@ -299,6 +325,7 @@ export function extractPlaceholders(doc: TailoredCvDocument): string[] {
     ...doc.experience.flatMap((exp) => exp.bullets),
     ...doc.projects.flatMap((proj) => proj.bullets),
     ...doc.education.map((edu) => edu.details),
+    ...(doc.languages ?? []).flatMap((lang) => [lang.language, lang.level]),
     ...doc.certifications,
   ];
 
@@ -368,7 +395,11 @@ function renderContactLink(label: string, type: 'email' | 'url'): string {
 /**
  * Tek sütunlu, beyaz zeminli, Türkçe UTF-8 karakterleri kusursuz basan A4 ATS uyumlu HTML belgesi üretir.
  */
-export function buildPrintableCvHtml(doc: TailoredCvDocument): string {
+export function buildPrintableCvHtml(
+  doc: TailoredCvDocument,
+  template: CvTemplateId = 'classic',
+): string {
+  const isModern = template === 'modern';
   const labels = SECTION_LABELS_BY_LANG[doc.language] ?? SECTION_LABELS_BY_LANG.tr;
   const fullName = escapeHtml(doc.contact.fullName.trim() || 'Özgeçmiş');
   const headline = doc.contact.headline.trim()
@@ -515,6 +546,23 @@ export function buildPrintableCvHtml(doc: TailoredCvDocument): string {
         </section>`
       : '';
 
+  const cleanLanguages = (doc.languages ?? [])
+    .map((l) => ({ language: l.language.trim(), level: l.level.trim() }))
+    .filter((l) => l.language);
+  const languagesHtml =
+    cleanLanguages.length > 0
+      ? `<section class="section">
+          <h2>${escapeHtml(labels.languages)}</h2>
+          <p class="skill-row">${cleanLanguages
+            .map((l) =>
+              l.level
+                ? `<strong>${escapeHtml(l.language)}</strong> (${escapeHtml(l.level)})`
+                : `<strong>${escapeHtml(l.language)}</strong>`,
+            )
+            .join(' · ')}</p>
+        </section>`
+      : '';
+
   const cleanCerts = doc.certifications.map((c) => c.trim()).filter(Boolean);
   const certsHtml =
     cleanCerts.length > 0
@@ -555,8 +603,8 @@ export function buildPrintableCvHtml(doc: TailoredCvDocument): string {
       margin: 0 auto;
     }
     header {
-      border-bottom: 1.5px solid #111827;
-      padding-bottom: 8px;
+      border-bottom: ${isModern ? '2px solid #3730a3' : '1.5px solid #111827'};
+      ${isModern ? 'border-left: 4px solid #4338ca; padding: 4px 0 8px 12px;' : 'padding-bottom: 8px;'}
       margin-bottom: 12px;
     }
     h1 {
@@ -564,13 +612,13 @@ export function buildPrintableCvHtml(doc: TailoredCvDocument): string {
       font-size: 18pt;
       font-weight: 700;
       letter-spacing: -0.01em;
-      color: #111827;
+      color: ${isModern ? '#1e1b4b' : '#111827'};
     }
     .headline {
       margin: 2px 0 6px;
       font-size: 10.5pt;
       font-weight: 600;
-      color: #374151;
+      color: ${isModern ? '#4338ca' : '#374151'};
     }
     .contact {
       display: flex;
@@ -589,11 +637,11 @@ export function buildPrintableCvHtml(doc: TailoredCvDocument): string {
     h2 {
       margin: 0 0 6px;
       padding-bottom: 2px;
-      border-bottom: 1px solid #d1d5db;
+      border-bottom: 1px solid ${isModern ? '#c7d2fe' : '#d1d5db'};
       font-size: 10pt;
       font-weight: 700;
       letter-spacing: 0.05em;
-      color: #111827;
+      color: ${isModern ? '#312e81' : '#111827'};
       break-after: avoid;
       page-break-after: avoid;
     }
@@ -671,6 +719,7 @@ export function buildPrintableCvHtml(doc: TailoredCvDocument): string {
     ${projectsHtml}
     ${skillsHtml}
     ${educationHtml}
+    ${languagesHtml}
     ${certsHtml}
   </main>
 </body>
@@ -778,9 +827,16 @@ export function downloadTextFile(
  * Gizli aynı-kökenli iframe kullanarak tarayıcının yerel vektör PDF motoruyla
  * karanlık mod sızıntısı olmayan A4 ATS PDF yazdırma/kaydetme penceresini açar.
  */
-export function printTailoredCvAsPdf(doc: TailoredCvDocument): void {
+export function printTailoredCvAsPdf(
+  doc: TailoredCvDocument,
+  template: CvTemplateId = 'classic',
+): void {
   const baseName = doc.contact.fullName.trim() || 'CVLens_Tailored';
-  printHtmlDocumentAsPdf(buildPrintableCvHtml(doc), `${baseName}_CV`, 'cvlens-print-frame');
+  printHtmlDocumentAsPdf(
+    buildPrintableCvHtml(doc, template),
+    `${baseName}_CV`,
+    'cvlens-print-frame',
+  );
 }
 
 /** Düzenlenmiş CV belgesini `.md` dosyası olarak indirir */

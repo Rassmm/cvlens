@@ -10,7 +10,8 @@ Tüm modüllerin tek doğruluk kaynağı [toolsRegistry.ts](../lib/toolsRegistry
 
 | Modül | Rota | Durum | Açıklama |
 | :--- | :--- | :--- | :--- |
-| **Ürün Merkezi (Landing Page)** | `/` | Aktif | 21st.dev `FloatingPaths` arka planlı giriş sayfası, 2x2 araç merkezi, canlı kariyer akışı önizlemesi ve 4 adımlı iş akışı |
+| **Ürün Merkezi (Landing Page)** | `/` | Aktif | 21st.dev `FloatingPaths` arka planlı giriş sayfası, araç merkezi, canlı kariyer akışı önizlemesi ve 5 adımlı iş akışı |
+| **AI CV Oluşturucu** | `/create` | Aktif | Öğrenciler ve tüm meslekler için 5 adımlı sihirbaz, AI cümle güçlendirme, bölüm/beceri tiyoları (`POST /api/build-cv` & `/enhance`), Klasik/Modern A4 PDF |
 | **Hibrit CV ↔ İlan Analizi** | `/analyze` | Aktif | `%40` deterministik skor + `%60` Gemini Structured Output ile analiz, eksik anahtar kelimeler, Diff önerileri ve Supabase geçmişi |
 | **İlana Göre CV Düzenleyici** | `/tailor` | Aktif | Gerçeğe sadık AI uyarlama, `"Bende var, ekle"` eksik yetkinlik ekleme, `[%X]` metrik yer tutucuları, canlı *Önce → Şimdi* ATS skoru ve A4 PDF / Markdown dışa aktarımı |
 | **İlana Özel Ön Yazı (Cover Letter)** | `/cover-letter` | Aktif | CV kanıtlarını ilandaki problemlerle eşleştiren, *Kurumsal / İddialı / Kısa* tonlu, TR/EN destekli ön yazı editörü ve A4 PDF / Markdown / düz metin dışa aktarımı |
@@ -44,10 +45,13 @@ Tüm modüllerin tek doğruluk kaynağı [toolsRegistry.ts](../lib/toolsRegistry
 
 ### Sayfalar ve API Rotaları
 - [app/page.tsx](../app/page.tsx) — Landing Page
+- [app/create/page.tsx](../app/create/page.tsx) — Sıfırdan AI CV Oluşturucu & Koçluk Stüdyosu
 - [app/analyze/page.tsx](../app/analyze/page.tsx) — Hibrit CV Analiz sayfası
 - [app/tailor/page.tsx](../app/tailor/page.tsx) — CV Düzenleyici Stüdyosu
 - [app/cover-letter/page.tsx](../app/cover-letter/page.tsx) — Ön Yazı Stüdyosu
 - [app/interview-prep/page.tsx](../app/interview-prep/page.tsx) — Teknik Mülakat Simülatörü
+- [app/api/build-cv/route.ts](../app/api/build-cv/route.ts) — Sıfırdan CV + koçluk tiyoları API'si
+- [app/api/build-cv/enhance/route.ts](../app/api/build-cv/enhance/route.ts) — Tekil bölüm AI güçlendirme API'si
 - [app/api/analyze/route.ts](../app/api/analyze/route.ts) — PDF doğrulama + hibrit analiz + `extractedCv`
 - [app/api/tailor/route.ts](../app/api/tailor/route.ts) — CV uyarlama API'si
 - [app/api/cover-letter/route.ts](../app/api/cover-letter/route.ts) — Ön yazı üretim API'si
@@ -63,6 +67,7 @@ Tüm modüllerin tek doğruluk kaynağı [toolsRegistry.ts](../lib/toolsRegistry
 - [lib/geminiCoverLetter.ts](../lib/geminiCoverLetter.ts) — Ön yazı şeması ve Gemini istemcisi
 - [lib/coverLetterSerializer.ts](../lib/coverLetterSerializer.ts) — Ön yazı düz metin, Markdown, kelime sayacı ve A4 PDF yazdırma
 - [lib/geminiInterviewPrep.ts](../lib/geminiInterviewPrep.ts) — Mülakat oturumu ve canlı cevap değerlendirme Gemini istemcisi
+- [lib/geminiBuilder.ts](../lib/geminiBuilder.ts) — Sıfırdan CV üretimi ve bölüm bazlı AI koçluk istemcisi
 - [lib/interviewPrepSerializer.ts](../lib/interviewPrepSerializer.ts) — Mülakat rehberi düz metin, Markdown ve A4 PDF yazdırma
 
 ### Arayüz Bileşenleri (`components/`)
@@ -71,13 +76,14 @@ Tüm modüllerin tek doğruluk kaynağı [toolsRegistry.ts](../lib/toolsRegistry
 - [components/SiteHeader.tsx](../components/SiteHeader.tsx) — Ortak üst navigasyon çubuğu
 - [components/LandingPage.tsx](../components/LandingPage.tsx) — Modüler ana sayfa görünümü
 - [components/CvLensWorkspace.tsx](../components/CvLensWorkspace.tsx) — Analiz ekranı ve `/tailor`, `/cover-letter`, `/interview-prep` aktarım butonları
+- [components/CvBuilderWorkspace.tsx](../components/CvBuilderWorkspace.tsx), [components/CvBuilderWizard.tsx](../components/CvBuilderWizard.tsx), [components/CvCoachPanel.tsx](../components/CvCoachPanel.tsx) — Sıfırdan CV sihirbazı, AI koçluk paneli ve Klasik/Modern A4 önizleme
 - [components/CvTailorWorkspace.tsx](../components/CvTailorWorkspace.tsx), [components/CvTailorEditor.tsx](../components/CvTailorEditor.tsx), [components/CvDocumentPreview.tsx](../components/CvDocumentPreview.tsx)
 - [components/CoverLetterWorkspace.tsx](../components/CoverLetterWorkspace.tsx), [components/CoverLetterEditor.tsx](../components/CoverLetterEditor.tsx), [components/CoverLetterPreview.tsx](../components/CoverLetterPreview.tsx)
 - [components/InterviewSimulatorWorkspace.tsx](../components/InterviewSimulatorWorkspace.tsx), [components/InterviewSessionStudio.tsx](../components/InterviewSessionStudio.tsx)
 
 ### Tipler ve Testler
-- [types/tailor.ts](../types/tailor.ts), [types/coverLetter.ts](../types/coverLetter.ts), [types/interviewPrep.ts](../types/interviewPrep.ts), [types/analysis.ts](../types/analysis.ts)
-- [scripts/test-tailor.ts](../scripts/test-tailor.ts), [scripts/test-cover-letter.ts](../scripts/test-cover-letter.ts), [scripts/test-interview-prep.ts](../scripts/test-interview-prep.ts)
+- [types/builder.ts](../types/builder.ts), [types/tailor.ts](../types/tailor.ts), [types/coverLetter.ts](../types/coverLetter.ts), [types/interviewPrep.ts](../types/interviewPrep.ts), [types/analysis.ts](../types/analysis.ts)
+- [scripts/test-builder.ts](../scripts/test-builder.ts), [scripts/test-tailor.ts](../scripts/test-tailor.ts), [scripts/test-cover-letter.ts](../scripts/test-cover-letter.ts), [scripts/test-interview-prep.ts](../scripts/test-interview-prep.ts)
 
 ---
 

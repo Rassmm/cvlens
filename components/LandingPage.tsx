@@ -14,6 +14,14 @@ const ACCENT_STYLES: Record<
     stepNum: string;
   }
 > = {
+  sky: {
+    badge:
+      'bg-sky-50 text-sky-700 ring-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:ring-sky-800',
+    iconBg: 'bg-sky-600 text-white',
+    cta: 'bg-sky-600 text-white hover:bg-sky-700',
+    ring: 'hover:border-sky-300 dark:hover:border-sky-700',
+    stepNum: 'text-sky-600/30 dark:text-sky-400/25',
+  },
   indigo: {
     badge:
       'bg-indigo-50 text-indigo-700 ring-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:ring-indigo-800',
@@ -49,6 +57,25 @@ const ACCENT_STYLES: Record<
 };
 
 function ToolCardIcon({ id }: { id: string }) {
+  if (id === 'create') {
+    return (
+      <svg
+        className="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="12" y1="18" x2="12" y2="12" />
+        <line x1="9" y1="15" x2="15" y2="15" />
+      </svg>
+    );
+  }
   if (id === 'analyze') {
     return (
       <svg
@@ -227,11 +254,11 @@ export function LandingPage() {
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
           <div className="space-y-6 lg:col-span-7">
             <Link
-              href="/interview-prep"
-              className="group inline-flex items-center gap-2 rounded-full border border-violet-200/90 bg-violet-50/95 px-3.5 py-1.5 text-xs font-semibold text-violet-700 shadow-xs transition-colors hover:border-violet-300 hover:bg-violet-100/90 dark:border-violet-800/80 dark:bg-zinc-900 dark:text-violet-300 dark:hover:border-violet-700"
+              href="/create"
+              className="group inline-flex items-center gap-2 rounded-full border border-sky-200/90 bg-sky-50/95 px-3.5 py-1.5 text-xs font-semibold text-sky-800 shadow-xs transition-colors hover:border-sky-300 hover:bg-sky-100/90 dark:border-sky-800/80 dark:bg-zinc-900 dark:text-sky-300 dark:hover:border-sky-700"
             >
-              <span className="h-2 w-2 rounded-full bg-violet-500" />
-              <span>Yeni Modül · Canlı Teknik Mülakat Simülatörü Yayında</span>
+              <span className="h-2 w-2 rounded-full bg-sky-500" />
+              <span>Yeni Modül · Sıfırdan AI CV Oluşturucu &amp; Koç Yayında</span>
               <span
                 aria-hidden="true"
                 className="transition-transform group-hover:translate-x-0.5"
@@ -241,17 +268,17 @@ export function LandingPage() {
             </Link>
 
             <h1 className="py-1 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl sm:leading-[1.12] dark:text-zinc-50">
-              CV&apos;nizi her iş ilanı için{' '}
-              <span className="inline-block bg-gradient-to-r from-indigo-600 via-emerald-600 to-violet-600 bg-clip-text py-1 text-transparent dark:from-indigo-400 dark:via-emerald-400 dark:to-violet-400">
-                ölçün, uyarlayın
+              CV&apos;nizi sıfırdan{' '}
+              <span className="inline-block bg-gradient-to-r from-sky-600 via-indigo-600 to-emerald-600 bg-clip-text py-1 text-transparent dark:from-sky-400 dark:via-indigo-400 dark:to-emerald-400">
+                oluşturun, ölçün
               </span>{' '}
               ve mülakata hazırlanın.
             </h1>
 
             <p className="max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
-              CVLens; deterministik ATS kurallarını Gemini Structured Output ile birleştirerek
-              özgeçmişinizin ilanla uyumunu puanlar, sahte deneyim uydurmadan CV ve ön yazı üretir,
-              ardından hedefli teknik mülakat simülasyonuyla cevaplarınızı değerlendirir.
+              CVLens; ham bilgilerinizden koçluk tiyolarıyla sıfırdan CV oluşturur, deterministik
+              ATS kuralları ve Gemini ile ilan uyumunu puanlar, ön yazı üretir ve teknik mülakat
+              simülasyonuyla cevaplarınızı değerlendirir.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -259,8 +286,8 @@ export function LandingPage() {
                 asChild
                 className="group h-auto rounded-xl bg-zinc-900 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-100"
               >
-                <Link href="/analyze">
-                  <span>Hibrit Analizi Başlat</span>
+                <Link href="/create">
+                  <span>Sıfırdan CV Oluştur</span>
                   <span
                     aria-hidden="true"
                     className="ml-1 opacity-80 transition-transform duration-200 group-hover:translate-x-1 group-hover:opacity-100"
@@ -271,10 +298,10 @@ export function LandingPage() {
               </Button>
 
               <Link
-                href="/tailor"
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-700/70 dark:bg-emerald-950/80 dark:text-emerald-200 dark:hover:bg-emerald-900/80"
+                href="/analyze"
+                className="inline-flex items-center gap-2 rounded-xl border border-indigo-300 bg-indigo-50 px-4 py-3 text-sm font-semibold text-indigo-800 transition-colors hover:bg-indigo-100 dark:border-indigo-700/70 dark:bg-indigo-950/80 dark:text-indigo-200 dark:hover:bg-indigo-900/80"
               >
-                <span>İlana Göre CV Düzenle</span>
+                <span>Hibrit CV Analizi</span>
               </Link>
 
               <Link
@@ -402,7 +429,7 @@ export function LandingPage() {
             </span>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {activeTools.map((tool, idx) => (
               <ToolModuleCard key={tool.id} tool={tool} index={idx} />
             ))}
@@ -426,11 +453,11 @@ export function LandingPage() {
           )}
         </section>
 
-        {/* 4 Adımda Uçtan Uca Kariyer Akışı */}
+        {/* 5 Adımda Uçtan Uca Kariyer Akışı */}
         <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
           <div className="mb-6">
             <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-              4 Adımda İlandan Mülakata Tam Hazırlık
+              5 Adımda Sıfırdan Mülakata Tam Hazırlık
             </h2>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
               Oturum aktarımı sayesinde CV ve iş ilanını tekrar yüklemeden tüm modüller arasında
@@ -438,26 +465,39 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
             <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sky-600 text-xs font-bold text-white">
                 1
               </span>
               <h3 className="mt-3 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                PDF Yükle &amp; Hibrit Analiz Et
+                Sıfırdan CV Oluştur
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                PDF özgeçmişinizi ve hedef ilanı yükleyin. %40 kural tabanlı ATS skoru ile %60
+                Ham bilgilerinizi girin; AI cümlelerinizi profesyonelleştirsin, bölüm ve beceri
+                tiyoları sunsun.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">
+                2
+              </span>
+              <h3 className="mt-3 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                PDF Yükle &amp; Analiz Et
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Özgeçmişinizi ve hedef ilanı yükleyin. %40 kural tabanlı ATS skoru ile %60
                 Gemini değerlendirmesi anında çıkarılır.
               </p>
             </div>
 
             <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-xs font-bold text-white">
-                2
+                3
               </span>
               <h3 className="mt-3 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                Gerçeğe Sadık CV Uyarla
+                İlana Göre CV Uyarla
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Onayladığınız eksikleri ekleyin, <code className="font-mono">[%X]</code>{' '}
@@ -467,10 +507,10 @@ export function LandingPage() {
 
             <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-600 text-xs font-bold text-white">
-                3
+                4
               </span>
               <h3 className="mt-3 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                Kanıt Odaklı Ön Yazı Üret
+                Kanıt Odaklı Ön Yazı
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
                 CV başarılarınızı ilandaki problemlere bağlayan klişesiz, seçilebilir tonda ön
@@ -480,10 +520,10 @@ export function LandingPage() {
 
             <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-violet-600 text-xs font-bold text-white">
-                4
+                5
               </span>
               <h3 className="mt-3 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                Teknik Mülakatı Simüle Et
+                Mülakatı Simüle Et
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Rolünüze ve boşluk alanlarınıza özel soruları cevaplayın, AI mülakatçıdan puan,

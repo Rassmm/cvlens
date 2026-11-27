@@ -7,21 +7,34 @@ import type {
   TailoredCvDocument,
   TailoredCvEducationItem,
   TailoredCvExperienceItem,
+  TailoredCvLanguageItem,
   TailoredCvProjectItem,
 } from '@/types/tailor';
 
-interface CvTailorEditorProps {
-  cv: TailoredCvDocument;
-  onChange: (next: TailoredCvDocument) => void;
-}
-
-type EditorSectionKey =
+export type EditorSectionKey =
   | 'contact'
   | 'summary'
   | 'experience'
   | 'projects'
   | 'skills'
   | 'education';
+
+export interface CvEditorSectionActions {
+  onEnhanceSummary?: () => void;
+  onEnhanceExperience?: (index: number) => void;
+  onEnhanceProject?: (index: number) => void;
+  onEnhanceSkills?: () => void;
+  enhancingKey?: string | null;
+}
+
+interface CvTailorEditorProps {
+  cv: TailoredCvDocument;
+  onChange: (next: TailoredCvDocument) => void;
+  activeSection?: EditorSectionKey;
+  onActiveSectionChange?: (section: EditorSectionKey) => void;
+  sectionActions?: CvEditorSectionActions;
+  subtitle?: string;
+}
 
 const PLACEHOLDER_CHECK_REGEX = /\[[^\[\]\n]{1,40}\]/;
 
@@ -41,11 +54,54 @@ function moveItem<T>(list: T[], fromIdx: number, toIdx: number): T[] {
 const INPUT_CLASS =
   'w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-indigo-400';
 
+function AiEnhanceButton({
+  loading,
+  disabled,
+  onClick,
+  label = 'AI ile Güçlendir',
+}: {
+  loading: boolean;
+  disabled: boolean;
+  onClick: () => void;
+  label?: string;
+}) {
+  return (
+    <button
+      type="button"
+      disabled={disabled || loading}
+      onClick={onClick}
+      className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-800 transition-colors hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-sky-700/70 dark:bg-sky-950/60 dark:text-sky-200 dark:hover:bg-sky-900/70"
+    >
+      <span aria-hidden="true">{loading ? '⏳' : '✨'}</span>
+      <span>{loading ? 'Güçlendiriliyor...' : label}</span>
+    </button>
+  );
+}
+
 /** Bölüm bazlı interaktif CV düzenleme editörü */
-export function CvTailorEditor({ cv, onChange }: CvTailorEditorProps) {
-  const [activeSection, setActiveSection] = useState<EditorSectionKey>('experience');
+export function CvTailorEditor({
+  cv,
+  onChange,
+  activeSection: controlledSection,
+  onActiveSectionChange,
+  sectionActions,
+  subtitle,
+}: CvTailorEditorProps) {
+  const [internalSection, setInternalSection] = useState<EditorSectionKey>('experience');
+  const activeSection = controlledSection ?? internalSection;
+
+  function setActiveSection(next: EditorSectionKey) {
+    onActiveSectionChange?.(next);
+    if (controlledSection === undefined) {
+      setInternalSection(next);
+    }
+  }
+
   const [skillDraftByGroup, setSkillDraftByGroup] = useState<Record<number, string>>({});
   const [certDraft, setCertDraft] = useState('');
+  const [langNameDraft, setLangNameDraft] = useState('');
+  const [langLevelDraft, setLangLevelDraft] = useState('B2');
+  const anyEnhancing = Boolean(sectionActions?.enhancingKey);
 
   const summaryPlaceholders = countTextPlaceholders(cv.summary);
   const experiencePlaceholders = cv.experience.reduce(
@@ -147,6 +203,25 @@ export function CvTailorEditor({ cv, onChange }: CvTailorEditorProps) {
     setCertDraft('');
   }
 
+  function updateLanguageItem(index: number, patch: Partial<TailoredCvLanguageItem>) {
+    const current = cv.languages ?? [];
+    onChange({
+      ...cv,
+      languages: current.map((item, idx) => (idx === index ? { ...item, ...patch } : item)),
+    });
+  }
+
+  function handleAddLanguage() {
+    const language = langNameDraft.trim();
+    const level = langLevelDraft.trim();
+    if (!language) return;
+    onChange({
+      ...cv,
+      languages: [...(cv.languages ?? []), { language, level }],
+    });
+    setLangNameDraft('');
+  }
+
   return (
     <section className="rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
       {/* Üst Başlık ve Belge Dili Seçimi */}
@@ -156,7 +231,7 @@ export function CvTailorEditor({ cv, onChange }: CvTailorEditorProps) {
             İnteraktif CV Editörü
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Yaptığınız her değişiklik canlı ATS skorunu ve A4 önizlemesini anında günceller
+            {subtitle ?? 'Yaptığınız her değişiklik canlı ATS skorunu ve A4 önizlemesini anında günceller'}
           </p>
         </div>
 
@@ -291,13 +366,13 @@ export function CvTailorEditor({ cv, onChange }: CvTailorEditorProps) {
 
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                GitHub URL
+                GitHub URL (opsiyonel)
               </label>
               <input
                 type="text"
                 value={cv.contact.github}
                 onChange={(e) => updateContact('github', e.target.value)}
-                placeholder="github.com/kullanici"
+                placeholder="github.com/kullanici (varsa)"
                 className={INPUT_CLASS}
               />
             </div>
@@ -318,15 +393,24 @@ export function CvTailorEditor({ cv, onChange }: CvTailorEditorProps) {
 
         {activeSection === 'summary' && (
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                 Profesyonel Özet
               </label>
-              {summaryPlaceholders > 0 && (
-                <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
-                  {summaryPlaceholders} yer tutucu içeriyor
-                </span>
-              )}
+              <div className="flex items-center gap-2">
+                {summaryPlaceholders > 0 && (
+                  <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+                    {summaryPlaceholders} yer tutucu içeriyor
+                  </span>
+                )}
+                {sectionActions?.onEnhanceSummary && (
+                  <AiEnhanceButton
+                    loading={sectionActions.enhancingKey === 'summary'}
+                    disabled={anyEnhancing}
+                    onClick={sectionActions.onEnhanceSummary}
+                  />
+                )}
+              </div>
             </div>
             <textarea
               rows={5}
@@ -352,7 +436,14 @@ export function CvTailorEditor({ cv, onChange }: CvTailorEditorProps) {
                   <span className="text-xs font-bold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                     Deneyim #{idx + 1}
                   </span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {sectionActions?.onEnhanceExperience && (
+                      <AiEnhanceButton
+                        loading={sectionActions.enhancingKey === `experience-${idx}`}
+                        disabled={anyEnhancing}
+                        onClick={() => sectionActions.onEnhanceExperience?.(idx)}
+                      />
+                    )}
                     <button
                       type="button"
                       disabled={idx === 0}
@@ -510,22 +601,31 @@ export function CvTailorEditor({ cv, onChange }: CvTailorEditorProps) {
                 key={`proj-${idx}`}
                 className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-950/40"
               >
-                <div className="mb-3 flex items-center justify-between gap-2">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                     Proje #{idx + 1}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onChange({
-                        ...cv,
-                        projects: cv.projects.filter((_, i) => i !== idx),
-                      })
-                    }
-                    className="rounded border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-300"
-                  >
-                    Sil
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {sectionActions?.onEnhanceProject && (
+                      <AiEnhanceButton
+                        loading={sectionActions.enhancingKey === `project-${idx}`}
+                        disabled={anyEnhancing}
+                        onClick={() => sectionActions.onEnhanceProject?.(idx)}
+                      />
+                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onChange({
+                          ...cv,
+                          projects: cv.projects.filter((_, i) => i !== idx),
+                        })
+                      }
+                      className="rounded border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-300"
+                    >
+                      Sil
+                    </button>
+                  </div>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -533,14 +633,14 @@ export function CvTailorEditor({ cv, onChange }: CvTailorEditorProps) {
                     type="text"
                     value={proj.name}
                     onChange={(e) => updateProject(idx, { name: e.target.value })}
-                    placeholder="Proje Adı"
+                    placeholder="Proje / Çalışma Adı"
                     className={INPUT_CLASS}
                   />
                   <input
                     type="text"
                     value={proj.techStack}
                     onChange={(e) => updateProject(idx, { techStack: e.target.value })}
-                    placeholder="Teknolojiler (örn. Next.js, PostgreSQL)"
+                    placeholder="Kullanılan Araçlar / Yöntemler / Rol (opsiyonel)"
                     className={INPUT_CLASS}
                   />
                   <input
@@ -619,6 +719,19 @@ export function CvTailorEditor({ cv, onChange }: CvTailorEditorProps) {
 
         {activeSection === 'skills' && (
           <div className="space-y-4">
+            {sectionActions?.onEnhanceSkills && cv.skillCategories.length > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-200/80 bg-sky-50/70 px-3.5 py-2.5 dark:border-sky-800/60 dark:bg-sky-950/30">
+                <span className="text-xs text-sky-900 dark:text-sky-200">
+                  Yeteneklerinizi sektörünüze göre gruplamak ve öne çıkaracak öneriler almak ister misiniz?
+                </span>
+                <AiEnhanceButton
+                  loading={sectionActions.enhancingKey === 'skills'}
+                  disabled={anyEnhancing}
+                  onClick={sectionActions.onEnhanceSkills}
+                  label="Yetenekleri AI ile Düzenle"
+                />
+              </div>
+            )}
             {cv.skillCategories.map((group, idx) => (
               <div
                 key={`skill-group-${idx}`}
@@ -801,6 +914,75 @@ export function CvTailorEditor({ cv, onChange }: CvTailorEditorProps) {
               >
                 + Yeni Eğitim Ekle
               </button>
+            </div>
+
+            {/* Yabancı Diller */}
+            <div className="border-t border-zinc-200 pt-5 dark:border-zinc-800">
+              <p className="mb-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                Yabancı Diller
+              </p>
+              <div className="space-y-2">
+                {(cv.languages ?? []).map((lang, idx) => (
+                  <div key={`lang-${idx}`} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={lang.language}
+                      onChange={(e) => updateLanguageItem(idx, { language: e.target.value })}
+                      placeholder="Dil (örn. İngilizce)"
+                      className={`${INPUT_CLASS} flex-1 text-xs`}
+                    />
+                    <input
+                      type="text"
+                      value={lang.level}
+                      onChange={(e) => updateLanguageItem(idx, { level: e.target.value })}
+                      placeholder="Seviye (örn. B2 / İleri)"
+                      className={`${INPUT_CLASS} w-36 text-xs`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onChange({
+                          ...cv,
+                          languages: (cv.languages ?? []).filter((_, i) => i !== idx),
+                        })
+                      }
+                      className="rounded-lg border border-zinc-200 px-2.5 py-2 text-xs text-zinc-500 hover:text-rose-600 dark:border-zinc-700"
+                      aria-label="Dili sil"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                <input
+                  type="text"
+                  value={langNameDraft}
+                  onChange={(e) => setLangNameDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleAddLanguage();
+                    }
+                  }}
+                  placeholder="Yeni dil ekle (örn. İngilizce)..."
+                  className={`${INPUT_CLASS} flex-1 min-w-[160px] text-xs`}
+                />
+                <input
+                  type="text"
+                  value={langLevelDraft}
+                  onChange={(e) => setLangLevelDraft(e.target.value)}
+                  placeholder="Seviye (B2)"
+                  className={`${INPUT_CLASS} w-28 text-xs`}
+                />
+                <button
+                  type="button"
+                  onClick={handleAddLanguage}
+                  className="rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+                >
+                  Ekle
+                </button>
+              </div>
             </div>
 
             {/* Sertifikalar */}

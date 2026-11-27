@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:builder": "tsx scripts/test-builder.ts",
     "test:scorer": "tsx scripts/test-deterministic.ts",
     "test:hybrid": "tsx scripts/test-hybrid.ts",
     "test:tailor": "tsx scripts/test-tailor.ts",
