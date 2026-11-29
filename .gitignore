@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal / local CV PDFs in repo root (never commit real resumes)
+/*.pdf

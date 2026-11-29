@@ -32,12 +32,17 @@ Tüm modüllerin tek doğruluk kaynağı [toolsRegistry.ts](../lib/toolsRegistry
 3. **Türkçe UTF-8 Destekli Vektörel A4 PDF Üretimi:**
    - [cvTextSerializer.ts](../lib/cvTextSerializer.ts) içindeki `printHtmlDocumentAsPdf`, gizli bir same-origin `<iframe>` içine izole edilmiş aydınlık tema A4 HTML belgesi yazıp tarayıcının yerel PDF yazdırma motorunu tetikler. Bu sayede `ğ, ş, ı, İ, ö, ü, ç` karakterleri bozulmaz, metin seçilebilir kalır ve koyu tema CSS sızıntısı olmaz.
 
-4. **Gemini 2.5 Flash Structured Output:**
-   - `@google/genai` SDK'sı `apiVersion: 'v1beta'` ve `responseSchema` ile kullanılır.
+4. **Merkezi Çoklu Model Gemini Failover & Structured Output (`lib/geminiClient.ts`):**
+   - `@google/genai` SDK'sı `apiVersion: 'v1beta'` ve kesin `responseSchema` ile kullanılır.
+   - Görevler gecikme/kalite dengesine göre `standard` (`gemini-2.5-flash`) ve `fast` (`gemini-3-flash-preview`) havuzlarına yönlendirilir; `429`, `404`, `503` veya şema hatası veren modeller geçici soğutmaya (*cooldown*) alınarak otomatik yedek modele geçilir.
    - `2.5` modellerinde `thinkingConfig: { thinkingBudget: 0 }` ayarlanarak düşünme token'larının JSON çıktısını kesmesi önlenir.
 
-5. **Next.js 16 `cacheComponents` ve React 19 Kuralları:**
+5. **Deterministik TR/EN Dil Algılama (`lib/textUtils.ts`):**
+   - `detectDocumentLanguage` fonksiyonu CV ve iş ilanı dilini kod katmanında algılar; İngilizce veya Türkçe belgelerde tüm 5 modülde tutarlı dilde çıktı, yerelleştirilmiş tarihler ve korunan dil bölümü sağlanır.
+
+6. **Next.js 16 `cacheComponents`, Mobil UX ve React 19 Kuralları:**
    - `sessionStorage` okumaları render sırasında değil, `useEffect` içinde asenkron olarak (`Promise.resolve().then(...)`) yapılır; böylece statik ön-render ve `eslint-config-next` kuralları temiz geçer.
+   - Tüm 5 çalışma alanı ve ana sayfa mobil ekranlar için duyarlı (responsive) olarak optimize edilmiştir.
 
 ---
 
@@ -59,6 +64,12 @@ Tüm modüllerin tek doğruluk kaynağı [toolsRegistry.ts](../lib/toolsRegistry
 - [app/api/interview-prep/evaluate/route.ts](../app/api/interview-prep/evaluate/route.ts) — Canlı cevap puanlama API'si
 
 ### Çekirdek Kütüphaneler (`lib/`)
+- [lib/geminiClient.ts](../lib/geminiClient.ts) — Merkezi çoklu model failover, `standard`/`fast` tier yönlendirmesi, `thinkingConfig` ve model soğutma (cooldown) yöneticisi
+- [lib/textUtils.ts](../lib/textUtils.ts) — Türkçe NFD normalizasyonu, kelime sayımı ve deterministik TR/EN dil algılama (`detectDocumentLanguage`)
+- [lib/deterministicScorer.ts](../lib/deterministicScorer.ts) — `%40` deterministik ATS puanlama motoru (anahtar kelime, metrik yoğunluğu, yapı/linkler)
+- [lib/hybridScorer.ts](../lib/hybridScorer.ts) — Deterministik (`%40`) + Semantik (`%60`) hibrit birleştirici
+- [lib/pdfParser.ts](../lib/pdfParser.ts) — `unpdf` ile PDF metni, `%PDF-` imza taraması ve gömülü link çıkarımı
+- [lib/supabase.ts](../lib/supabase.ts) — Oturumsuz sunucu DB istemcisi (graceful degradation)
 - [lib/utils.ts](../lib/utils.ts) — Tailwind sınıf birleştirme yardımcısı (`cn`)
 - [lib/toolsRegistry.ts](../lib/toolsRegistry.ts) — Modül kayıt defteri (`CVLENS_TOOLS`, `getActiveTools`)
 - [lib/sessionHandoff.ts](../lib/sessionHandoff.ts) — Modüller arası `sessionStorage` aktarımı

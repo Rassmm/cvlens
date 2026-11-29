@@ -2,6 +2,26 @@
   "name": "cvlens",
   "version": "0.1.0",
   "description": "Full-stack Applied AI platform for hybrid ATS CV analysis, zero-hallucination CV tailoring, evidence-based cover letters, and live technical interview simulation.",
+  "author": "Rasim Rahimli <https://github.com/Rassmm>",
+  "license": "MIT",
+  "homepage": "https://github.com/Rassmm/CVLens#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rassmm/CVLens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rassmm/CVLens/issues"
+  },
+  "keywords": [
+    "nextjs",
+    "typescript",
+    "gemini-ai",
+    "ats",
+    "cv-analyzer",
+    "resume-builder",
+    "supabase",
+    "applied-ai"
+  ],
   "private": true,
   "scripts": {
     "dev": "next dev",

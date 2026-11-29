@@ -1,0 +1,139 @@
+<svg width="1200" height="340" viewBox="0 0 1200 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CVLens — Applied AI Career and Hybrid ATS Platform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 70) rotate(35) scale(460 260)">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1010 270) rotate(-20) scale(420 240)">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#A78BFA" />
+    </linearGradient>
+
+    <linearGradient id="pathGrad" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.06" />
+      <stop offset="45%" stop-color="#818CF8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.08" />
+    </linearGradient>
+
+    <linearGradient id="cardBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
+    </linearGradient>
+
+    <clipPath id="clip">
+      <rect width="1200" height="340" rx="20" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="340" rx="20" fill="url(#bg)" />
+    <rect width="1200" height="340" rx="20" fill="url(#glowLeft)" />
+    <rect width="1200" height="340" rx="20" fill="url(#glowRight)" />
+
+    <g stroke="url(#pathGrad)" stroke-width="1.25" fill="none">
+      <path d="M-80 290 C 180 210, 420 350, 720 190 C 920 85, 1080 120, 1280 40" />
+      <path d="M-80 265 C 200 180, 440 325, 740 165 C 940 60, 1100 95, 1280 15" opacity="0.85" />
+      <path d="M-80 240 C 220 150, 460 300, 760 140 C 960 35, 1120 70, 1280 -10" opacity="0.65" />
+      <path d="M-60 320 C 210 250, 460 370, 760 225 C 960 125, 1100 155, 1280 80" opacity="0.55" />
+      <path d="M-40 345 C 240 280, 490 390, 800 255 C 990 170, 1130 195, 1290 125" opacity="0.4" />
+    </g>
+
+    <g fill="#94A3B8" opacity="0.16">
+      <circle cx="980" cy="54" r="1.5" /><circle cx="1010" cy="54" r="1.5" /><circle cx="1040" cy="54" r="1.5" /><circle cx="1070" cy="54" r="1.5" /><circle cx="1100" cy="54" r="1.5" /><circle cx="1130" cy="54" r="1.5" />
+      <circle cx="980" cy="84" r="1.5" /><circle cx="1010" cy="84" r="1.5" /><circle cx="1040" cy="84" r="1.5" /><circle cx="1070" cy="84" r="1.5" /><circle cx="1100" cy="84" r="1.5" /><circle cx="1130" cy="84" r="1.5" />
+      <circle cx="980" cy="114" r="1.5" /><circle cx="1010" cy="114" r="1.5" /><circle cx="1040" cy="114" r="1.5" /><circle cx="1070" cy="114" r="1.5" /><circle cx="1100" cy="114" r="1.5" /><circle cx="1130" cy="114" r="1.5" />
+    </g>
+
+    <g transform="translate(64, 46)">
+      <rect width="268" height="28" rx="14" fill="#1E1B4B" fill-opacity="0.8" stroke="#6366F1" stroke-opacity="0.45" />
+      <circle cx="16" cy="14" r="4" fill="#34D399" />
+      <text x="29" y="18.5" fill="#C7D2FE" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" letter-spacing="0.4">APPLIED AI · HYBRID ATS WORKBENCH</text>
+    </g>
+
+    <g transform="translate(64, 96)">
+      <rect x="0" y="4" width="54" height="54" rx="14" fill="url(#brandGrad)" />
+      <circle cx="25" cy="29" r="11" stroke="#09090B" stroke-width="3.2" fill="none" />
+      <path d="M33.5 37.5 L42 46" stroke="#09090B" stroke-width="3.4" stroke-linecap="round" />
+      <circle cx="25" cy="29" r="4" fill="#09090B" />
+      <text x="72" y="48" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.2">CVLens</text>
+    </g>
+
+    <text x="64" y="190" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400">
+      End-to-end AI CV builder, transparent 40/60 hybrid ATS scoring, zero-hallucination
+    </text>
+    <text x="64" y="216" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400">
+      resume tailoring, evidence-based cover letters, and live technical interview simulation.
+    </text>
+
+    <g transform="translate(64, 254)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">
+      <rect x="0" y="0" width="136" height="32" rx="9" fill="#0C4A6E" fill-opacity="0.55" stroke="#38BDF8" stroke-opacity="0.45" />
+      <circle cx="16" cy="16" r="4" fill="#38BDF8" />
+      <text x="27" y="20.5" fill="#E0F2FE">AI CV Builder</text>
+
+      <rect x="148" y="0" width="148" height="32" rx="9" fill="#312E81" fill-opacity="0.6" stroke="#818CF8" stroke-opacity="0.5" />
+      <circle cx="164" cy="16" r="4" fill="#818CF8" />
+      <text x="175" y="20.5" fill="#E0E7FF">Hybrid ATS Score</text>
+
+      <rect x="308" y="0" width="128" height="32" rx="9" fill="#064E3B" fill-opacity="0.55" stroke="#34D399" stroke-opacity="0.45" />
+      <circle cx="324" cy="16" r="4" fill="#34D399" />
+      <text x="335" y="20.5" fill="#D1FAE5">CV Tailoring</text>
+
+      <rect x="448" y="0" width="132" height="32" rx="9" fill="#78350F" fill-opacity="0.45" stroke="#FBBF24" stroke-opacity="0.45" />
+      <circle cx="464" cy="16" r="4" fill="#FBBF24" />
+      <text x="475" y="20.5" fill="#FEF3C7">Cover Letter</text>
+
+      <rect x="592" y="0" width="152" height="32" rx="9" fill="#4C1D95" fill-opacity="0.55" stroke="#A78BFA" stroke-opacity="0.45" />
+      <circle cx="608" cy="16" r="4" fill="#A78BFA" />
+      <text x="619" y="20.5" fill="#EDE9FE">Interview Prep</text>
+    </g>
+
+    <g transform="translate(866, 56)">
+      <rect width="272" height="228" rx="16" fill="#0F172A" fill-opacity="0.88" stroke="url(#cardBorder)" stroke-width="1.2" />
+      <text x="20" y="32" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="0.9">HYBRID SCORING ENGINE</text>
+
+      <g transform="translate(20, 48)">
+        <circle cx="36" cy="36" r="30" stroke="#1E293B" stroke-width="6" fill="none" />
+        <circle cx="36" cy="36" r="30" stroke="url(#brandGrad)" stroke-width="6" stroke-dasharray="168 189" stroke-linecap="round" transform="rotate(-90 36 36)" fill="none" />
+        <text x="36" y="42" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800">90</text>
+      </g>
+
+      <g transform="translate(106, 62)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+        <text x="0" y="14" fill="#F8FAFC" font-size="14" font-weight="700">Strong Match</text>
+        <text x="0" y="34" fill="#94A3B8" font-size="12">40% Deterministic</text>
+        <text x="0" y="51" fill="#94A3B8" font-size="12">60% Gemini Semantic</text>
+      </g>
+
+      <g transform="translate(20, 140)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11">
+        <text x="0" y="10" fill="#CBD5E1" font-weight="600">Deterministic ATS</text>
+        <text x="232" y="10" text-anchor="end" fill="#38BDF8" font-weight="700">89%</text>
+        <rect x="0" y="18" width="232" height="6" rx="3" fill="#1E293B" />
+        <rect x="0" y="18" width="206" height="6" rx="3" fill="#38BDF8" />
+
+        <text x="0" y="46" fill="#CBD5E1" font-weight="600">Semantic Depth</text>
+        <text x="232" y="46" text-anchor="end" fill="#A78BFA" font-weight="700">91%</text>
+        <rect x="0" y="54" width="232" height="6" rx="3" fill="#1E293B" />
+        <rect x="0" y="54" width="211" height="6" rx="3" fill="#A78BFA" />
+      </g>
+
+      <g transform="translate(20, 210)">
+        <circle cx="5" cy="-2" r="3.5" fill="#34D399" />
+        <text x="15" y="2" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500">EN/TR Auto · Multi-Model Failover</text>
+      </g>
+    </g>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="19.25" stroke="#FFFFFF" stroke-opacity="0.1" fill="none" />
+  </g>
+</svg>
