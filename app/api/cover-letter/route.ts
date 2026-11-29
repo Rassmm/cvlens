@@ -283,6 +283,10 @@ export async function POST(request: Request): Promise<Response> {
         );
       }
 
+      if (error.code === 'RATE_LIMITED') {
+        return errorResponse('RATE_LIMITED', error.message, 429);
+      }
+
       return errorResponse(
         'LLM_FAILED',
         'Yapay zeka ön yazı üretimi şu anda tamamlanamadı. Lütfen kısa süre sonra tekrar deneyin.',

@@ -83,7 +83,11 @@ export function CvBuilderWorkspace() {
   const [coachSummary, setCoachSummary] = useState('');
   const [coachingTips, setCoachingTips] = useState<CvCoachingTip[]>([]);
   const [skillBoosts, setSkillBoosts] = useState<CvSkillBoost[]>([]);
-  const [lastMeta, setLastMeta] = useState<{ model: string; latencyMs: number } | null>(null);
+  const [lastMeta, setLastMeta] = useState<{
+    model: string;
+    latencyMs: number;
+    createdAt: string;
+  } | null>(null);
 
   const [template, setTemplate] = useState<CvTemplateId>('classic');
   const [activeEditorTab, setActiveEditorTab] = useState<EditorSectionKey>('summary');
@@ -179,12 +183,13 @@ export function CvBuilderWorkspace() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(draft),
       });
-      const json = (await response.json()) as BuildCvApiResponse;
+      const json = (await response.json().catch(() => null)) as BuildCvApiResponse | null;
 
-      if (!response.ok || !json.ok) {
-        const message = !json.ok
-          ? json.error.message
-          : 'CV oluşturulurken bir hata oluştu.';
+      if (!json || !response.ok || !json.ok) {
+        const message =
+          json && !json.ok
+            ? json.error.message
+            : 'CV oluşturulurken bir hata oluştu.';
         setError(message);
         return;
       }
@@ -193,7 +198,12 @@ export function CvBuilderWorkspace() {
       setCoachSummary(json.data.coachSummary);
       setCoachingTips(json.data.coachingTips);
       setSkillBoosts(json.data.skillBoosts);
-      setLastMeta({ model: json.data.meta.model, latencyMs: json.data.meta.latencyMs });
+      setLastMeta({
+        model: json.data.meta.model,
+        latencyMs: json.data.meta.latencyMs,
+        createdAt: json.data.meta.createdAt,
+      });
+      setShowPdfWarning(false);
       setActiveEditorTab(json.data.cv.experience.length > 0 ? 'experience' : 'summary');
       setMode('studio');
 
@@ -239,11 +249,12 @@ export function CvBuilderWorkspace() {
         }),
       });
 
-      const json = (await response.json()) as EnhanceSectionApiResponse;
-      if (!response.ok || !json.ok) {
-        const msg = !json.ok
-          ? json.error.message
-          : 'Bölüm iyileştirmesi şu anda tamamlanamadı.';
+      const json = (await response.json().catch(() => null)) as EnhanceSectionApiResponse | null;
+      if (!json || !response.ok || !json.ok) {
+        const msg =
+          json && !json.ok
+            ? json.error.message
+            : 'Bölüm iyileştirmesi şu anda tamamlanamadı.';
         setEnhanceError(msg);
         return;
       }
@@ -314,6 +325,15 @@ export function CvBuilderWorkspace() {
     } catch {
       // Pano erişimi yoksa sessizce geç
     }
+  }
+
+  function handlePdfClick() {
+    if (!cv) return;
+    if (placeholders.length > 0) {
+      setShowPdfWarning(true);
+      return;
+    }
+    printTailoredCvAsPdf(cv, template);
   }
 
   function handleHandoffToModule(targetPath: '/tailor' | '/cover-letter' | '/interview-prep') {
@@ -422,12 +442,7 @@ export function CvBuilderWorkspace() {
                 <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
                   <button
                     type="button"
-                    onClick={() => {
-                      if (placeholders.length > 0) {
-                        setShowPdfWarning(true);
-                      }
-                      printTailoredCvAsPdf(cv, template);
-                    }}
+                    onClick={handlePdfClick}
                     className="col-span-2 min-h-[42px] rounded-xl bg-indigo-600 px-4 py-2 text-center text-xs font-semibold text-white shadow-xs hover:bg-indigo-700 sm:col-span-1"
                   >
                     A4 PDF İndir
@@ -460,16 +475,46 @@ export function CvBuilderWorkspace() {
             )}
 
             {/* Yer Tutucu Uyarısı */}
-            {placeholders.length > 0 && (
+            {placeholders.length > 0 && showPdfWarning ? (
+              <div
+                role="alert"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200"
+              >
+                <p>
+                  CV’nizde henüz doldurulmamış{' '}
+                  <strong>{placeholders.length} yer tutucu</strong> (
+                  <code className="font-mono">{placeholders.slice(0, 3).join(', ')}</code>) bulunuyor.
+                  PDF indirmeden önce editörde gerçek sayılarınızla değiştirmeniz önerilir.
+                </p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowPdfWarning(false)}
+                    className="rounded-lg border border-amber-300 bg-white px-3 py-1.5 font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-700 dark:bg-zinc-900 dark:text-amber-200"
+                  >
+                    Düzenlemeye Dön
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowPdfWarning(false);
+                      printTailoredCvAsPdf(cv, template);
+                    }}
+                    className="rounded-lg bg-amber-700 px-3 py-1.5 font-semibold text-white hover:bg-amber-800"
+                  >
+                    Yine de PDF İndir
+                  </button>
+                </div>
+              </div>
+            ) : placeholders.length > 0 ? (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
                 <span>
                   CV içinde kendi gerçek verinizle doldurabileceğiniz{' '}
                   <strong>{placeholders.length} adet metrik yer tutucusu</strong>{' '}
                   (<code className="font-mono">{placeholders.slice(0, 3).join(', ')}</code>) bulunuyor.
-                  {showPdfWarning && ' PDF almadan önce editörde bunları güncellemeyi unutmayın.'}
                 </span>
               </div>
-            )}
+            ) : null}
 
             {/* Sonraki Adım: Diğer CVLens Modüllerine Aktarım */}
             <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900">
@@ -598,6 +643,7 @@ export function CvBuilderWorkspace() {
                 )}
 
                 <CvTailorEditor
+                  key={lastMeta?.createdAt ?? 'builder-editor'}
                   cv={cv}
                   onChange={setCv}
                   activeSection={activeEditorTab}

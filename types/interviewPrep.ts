@@ -101,6 +101,7 @@ export interface EvaluateAnswerResult {
 export type InterviewPrepErrorCode =
   | 'INVALID_INPUT'
   | 'PDF_PARSE_FAILED'
+  | 'RATE_LIMITED'
   | 'LLM_FAILED'
   | 'INTERNAL_ERROR';
 

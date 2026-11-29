@@ -117,10 +117,13 @@ export async function POST(request: Request): Promise<Response> {
       ? (body.category as InterviewQuestionCategory)
       : 'technical';
 
+  const language: InterviewDocLanguage = body.language === 'en' ? 'en' : 'tr';
   const targetSkill =
     typeof body.targetSkill === 'string' && body.targetSkill.trim()
       ? body.targetSkill.trim().slice(0, 120)
-      : 'Genel Teknik Yetkinlik';
+      : language === 'en'
+        ? 'General Technical Skill'
+        : 'Genel Teknik Yetkinlik';
 
   const expectedSignals = sanitizeSignals(body.expectedSignals);
   const cvText =
@@ -131,7 +134,6 @@ export async function POST(request: Request): Promise<Response> {
     typeof body.jobDescription === 'string'
       ? body.jobDescription.replace(/\u0000/g, '').trim().slice(0, JD_MAX_CHARS)
       : '';
-  const language: InterviewDocLanguage = body.language === 'en' ? 'en' : 'tr';
 
   const startedAt = performance.now();
 
@@ -177,6 +179,10 @@ export async function POST(request: Request): Promise<Response> {
           'Sunucu tarafında Gemini API anahtarı yapılandırılmamış.',
           500,
         );
+      }
+
+      if (error.code === 'RATE_LIMITED') {
+        return errorResponse('RATE_LIMITED', error.message, 429);
       }
 
       return errorResponse(

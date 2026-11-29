@@ -9,6 +9,7 @@ import { KeywordGapsCard } from '@/components/KeywordGapsCard';
 import { ScoreBreakdown } from '@/components/ScoreBreakdown';
 import { SiteHeader } from '@/components/SiteHeader';
 import { JD_MAX_CHARS, JD_MIN_CHARS } from '@/lib/constants';
+import type { AnalyzeOutputLanguage } from '@/lib/geminiAnalyzer';
 import { saveTailorHandoff } from '@/lib/sessionHandoff';
 import type {
   AnalysisRecord,
@@ -40,6 +41,7 @@ export function CvLensWorkspace() {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [jobDescription, setJobDescription] = useState('');
+  const [outputLanguage, setOutputLanguage] = useState<AnalyzeOutputLanguage>('auto');
   const [analyzedJobDescription, setAnalyzedJobDescription] = useState('');
   const [extractedCv, setExtractedCv] = useState<ExtractedCvPayload | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
@@ -116,13 +118,18 @@ export function CvLensWorkspace() {
       const formData = new FormData();
       formData.append('cv', file);
       formData.append('jobDescription', trimmedJd);
+      formData.append('outputLanguage', outputLanguage);
 
       const response = await fetch('/api/analyze', {
         method: 'POST',
         body: formData,
       });
 
-      const payload = (await response.json()) as AnalyzeApiResponse;
+      const payload = (await response.json().catch(() => null)) as AnalyzeApiResponse | null;
+      if (!payload) {
+        setError('Sunucu yanıtı okunamadı. Lütfen tekrar deneyin.');
+        return;
+      }
       if (!payload.ok) {
         setError(payload.error.message);
         return;
@@ -146,6 +153,7 @@ export function CvLensWorkspace() {
   function handleReset() {
     setFile(null);
     setJobDescription('');
+    setOutputLanguage('auto');
     setAnalyzedJobDescription('');
     setExtractedCv(null);
     setError(null);
@@ -221,7 +229,28 @@ export function CvLensWorkspace() {
                 >
                   Hedef İş İlanı Metni
                 </label>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-1.5 text-xs">
+                    <label
+                      htmlFor="analyze-language"
+                      className="font-medium text-zinc-500 dark:text-zinc-400"
+                    >
+                      Rapor Dili:
+                    </label>
+                    <select
+                      id="analyze-language"
+                      disabled={analyzing}
+                      value={outputLanguage}
+                      onChange={(e) =>
+                        setOutputLanguage(e.target.value as AnalyzeOutputLanguage)
+                      }
+                      className="rounded-lg border border-zinc-300 bg-white px-2 py-1 text-xs font-medium text-zinc-800 focus:border-indigo-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
+                    >
+                      <option value="auto">Otomatik (CV dili)</option>
+                      <option value="tr">Türkçe</option>
+                      <option value="en">İngilizce</option>
+                    </select>
+                  </div>
                   <button
                     type="button"
                     disabled={analyzing}
@@ -291,7 +320,7 @@ export function CvLensWorkspace() {
                   />
                 )}
                 {analyzing
-                  ? 'PDF okunuyor ve Gemini Flash değerlendiriyor...'
+                  ? 'PDF okunuyor ve Gemini AI değerlendiriyor...'
                   : 'Hibrit Analizi Başlat'}
               </button>
             </div>

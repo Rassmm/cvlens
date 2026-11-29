@@ -77,7 +77,10 @@ export function CvUploadZone({ file, onFileChange, disabled }: CvUploadZoneProps
         type="file"
         accept=".pdf,application/pdf"
         disabled={disabled}
-        onChange={(event) => handleCandidateFile(event.target.files?.[0])}
+        onChange={(event) => {
+          handleCandidateFile(event.target.files?.[0]);
+          event.target.value = '';
+        }}
         className="sr-only"
         aria-label="PDF CV dosyası seç"
       />

@@ -83,8 +83,9 @@ export function CoverLetterWorkspace() {
   const [mobilePane, setMobilePane] = useState<'editor' | 'preview'>('editor');
 
   const studioRef = useRef<HTMLDivElement>(null);
+  const lastAppliedHandoffRef = useRef<string | null>(null);
 
-  // `/analyze` veya `/tailor` ekranından gelen oturum aktarımını güvenli biçimde yükle
+  // `/analyze` veya `/tailor` ekranından gelen oturum aktarımını hydration ve Activity geçişlerinde güvenli biçimde yükle
   useEffect(() => {
     let active = true;
     Promise.resolve().then(() => {
@@ -92,25 +93,34 @@ export function CoverLetterWorkspace() {
       const handoff = loadTailorHandoff();
       if (!handoff) return;
 
+      const fingerprint = `${handoff.createdAt}|${handoff.fileName}|${handoff.cvText.length}|${handoff.jobDescription.length}`;
+      if (lastAppliedHandoffRef.current === fingerprint) return;
+      lastAppliedHandoffRef.current = fingerprint;
+
+      setFile(null);
+      setResult(null);
+      setLetter(null);
+      setActiveJobDescription('');
+      setError(null);
+      setShowPdfWarning(false);
+
       if (handoff.cvText.trim()) {
         setHandoffCvText(handoff.cvText);
         setHandoffLinks(handoff.links);
         setHandoffFileName(handoff.fileName);
+      } else {
+        setHandoffCvText('');
+        setHandoffLinks([]);
+        setHandoffFileName('');
       }
-      if (handoff.jobDescription.trim()) {
-        setJobDescription(handoff.jobDescription);
-      }
-      if (handoff.keywordGaps) {
-        setPrefillGaps(handoff.keywordGaps);
-      }
-      if (handoff.confirmedSkills && handoff.confirmedSkills.length > 0) {
-        setConfirmedSkills(handoff.confirmedSkills);
-      }
+      setJobDescription(handoff.jobDescription);
+      setPrefillGaps(handoff.keywordGaps ?? null);
+      setConfirmedSkills(handoff.confirmedSkills ?? []);
     });
     return () => {
       active = false;
     };
-  }, []);
+  });
 
   const liveWordCount = useMemo(() => {
     if (!letter) return 0;
@@ -126,6 +136,21 @@ export function CoverLetterWorkspace() {
     () => new Set(confirmedSkills.map((s) => s.toLocaleLowerCase('tr-TR'))),
     [confirmedSkills],
   );
+
+  const uniquePrefillSkills = useMemo(() => {
+    if (!prefillGaps) return [];
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const raw of [...prefillGaps.mustHave, ...prefillGaps.niceToHave]) {
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLocaleLowerCase('tr-TR');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      list.push(trimmed);
+    }
+    return list;
+  }, [prefillGaps]);
 
   function toggleSkill(skill: string) {
     const trimmed = skill.trim();
@@ -203,7 +228,11 @@ export function CoverLetterWorkspace() {
         });
       }
 
-      const payload = (await response.json()) as CoverLetterApiResponse;
+      const payload = (await response.json().catch(() => null)) as CoverLetterApiResponse | null;
+      if (!payload) {
+        setError('Sunucu yanıtı okunamadı. Lütfen tekrar deneyin.');
+        return;
+      }
       if (!payload.ok) {
         setError(payload.error.message);
         return;
@@ -231,6 +260,7 @@ export function CoverLetterWorkspace() {
 
   function handleReset() {
     clearTailorHandoff();
+    lastAppliedHandoffRef.current = null;
     setFile(null);
     setHandoffCvText('');
     setHandoffLinks([]);
@@ -521,7 +551,7 @@ export function CoverLetterWorkspace() {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  {[...prefillGaps.mustHave, ...prefillGaps.niceToHave].map((skill) => {
+                  {uniquePrefillSkills.map((skill) => {
                     const selected = confirmedSkillKeys.has(
                       skill.toLocaleLowerCase('tr-TR'),
                     );
@@ -580,7 +610,7 @@ export function CoverLetterWorkspace() {
                   />
                 )}
                 {generating
-                  ? 'Gemini Flash ön yazıyı hazırlıyor...'
+                  ? 'Gemini AI ön yazıyı hazırlıyor...'
                   : result
                     ? 'Ön Yazıyı Yeniden Üret'
                     : 'İlana Özel Ön Yazı Oluştur'}

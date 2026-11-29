@@ -1,6 +1,6 @@
 import { SCORE_WEIGHTS, SEMANTIC_SUB_WEIGHTS } from '@/lib/constants';
 import { scoreDeterministic } from '@/lib/deterministicScorer';
-import { analyzeWithGemini } from '@/lib/geminiAnalyzer';
+import { analyzeWithGemini, type AnalyzeOutputLanguage } from '@/lib/geminiAnalyzer';
 import type {
   AnalysisMeta,
   AnalysisResult,
@@ -17,6 +17,8 @@ export interface HybridAnalysisInput {
   jdText: string;
   /** PDF içindeki gömülü bağlantılar (opsiyonel) */
   links?: string[];
+  /** Rapor yorumları için hedef dil (auto = CV dili) */
+  outputLanguage?: AnalyzeOutputLanguage;
 }
 
 /**
@@ -78,6 +80,7 @@ export async function runHybridAnalysis(
   const { output: semanticOutput, model } = await analyzeWithGemini(
     input.cvText,
     input.jdText,
+    input.outputLanguage ?? 'auto',
   );
 
   const latencyMs = Math.round(performance.now() - startedAt);

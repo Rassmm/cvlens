@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { normalizeText } from '@/lib/textUtils';
 import type { AnalysisRecord, AnalysisResult } from '@/types/analysis';
 
 interface SupabaseConfig {
@@ -40,19 +41,52 @@ export function isSupabaseConfigured(): boolean {
   return getSupabaseConfig() !== null;
 }
 
+const GENERIC_JD_HEADERS = new Set([
+  'is ilani hakkinda',
+  'ilan hakkinda',
+  'ilan detayi',
+  'is tanimi',
+  'pozisyon hakkinda',
+  'genel nitelikler',
+  'aranan nitelikler',
+  'hakkimizda',
+  'job description',
+  'about the job',
+  'about the role',
+  'about us',
+  'overview',
+  'role overview',
+  'requirements',
+  'responsibilities',
+]);
+
 /** İş ilanı metninin ilk anlamlı satırından kısa bir pozisyon başlığı çıkarır */
 export function extractJobTitle(jdText: string): string | null {
   const lines = jdText.split(/\r?\n/);
+  let firstFallback: string | null = null;
+
   for (const rawLine of lines) {
     const cleaned = rawLine
-      .replace(/^[#•\-*▪●◦–·\s]+/, '')
+      .replace(/^[#•\-*▪●◦–·_~>\s]+/, '')
+      .replace(/[*_~`]+/g, '')
+      .replace(/[:\-–—\s]+$/, '')
       .replace(/\s+/g, ' ')
       .trim();
-    if (cleaned.length >= 3) {
-      return cleaned.slice(0, 120);
+
+    if (cleaned.length < 3) continue;
+    if (!firstFallback) {
+      firstFallback = cleaned.slice(0, 120);
     }
+
+    const normalized = normalizeText(cleaned);
+    if (GENERIC_JD_HEADERS.has(normalized)) {
+      continue;
+    }
+
+    return cleaned.slice(0, 120);
   }
-  return null;
+
+  return firstFallback;
 }
 
 /**

@@ -121,7 +121,8 @@ export function serializeCoverLetterToMarkdown(doc: CoverLetterDocument): string
   const subjectLabel = doc.language === 'en' ? 'Subject' : 'Konu';
   const blocks: string[] = [];
 
-  const fullName = doc.header.fullName.trim() || 'Aday';
+  const fullName =
+    doc.header.fullName.trim() || (doc.language === 'en' ? 'Candidate' : 'Aday');
   const headerLines = [`# ${fullName} — ${titleSuffix}`];
   if (doc.header.headline.trim()) {
     headerLines.push(`**${doc.header.headline.trim()}**`);
@@ -182,7 +183,8 @@ function renderLinkOrText(value: string, type: 'email' | 'url'): string {
  * HTML belgesi üretir (Türkçe UTF-8 uyumlu, XSS kaçışlı).
  */
 export function buildPrintableCoverLetterHtml(doc: CoverLetterDocument): string {
-  const fullName = escapeHtml(doc.header.fullName.trim() || 'Ön Yazı');
+  const fallbackTitle = doc.language === 'en' ? 'Cover Letter' : 'Ön Yazı';
+  const fullName = escapeHtml(doc.header.fullName.trim() || fallbackTitle);
   const headline = doc.header.headline.trim()
     ? `<p class="headline">${escapeHtml(doc.header.headline.trim())}</p>`
     : '';
@@ -368,9 +370,10 @@ export function buildPrintableCoverLetterHtml(doc: CoverLetterDocument): string 
 /** Gizli aynı-kökenli iframe üzerinden tek sayfalık A4 ön yazı PDF'i yazdırır */
 export function printCoverLetterAsPdf(doc: CoverLetterDocument): void {
   const baseName = doc.header.fullName.trim() || 'CVLens';
+  const suffix = doc.language === 'en' ? 'Cover_Letter' : 'On_Yazi';
   printHtmlDocumentAsPdf(
     buildPrintableCoverLetterHtml(doc),
-    `${baseName}_On_Yazi`,
+    `${baseName}_${suffix}`,
     'cvlens-cl-print-frame',
   );
 }

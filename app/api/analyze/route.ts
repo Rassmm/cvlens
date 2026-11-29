@@ -1,12 +1,21 @@
 import { JD_MAX_CHARS, JD_MIN_CHARS, MAX_PDF_SIZE_BYTES } from '@/lib/constants';
-import { GeminiAnalysisError } from '@/lib/geminiAnalyzer';
+import { GeminiAnalysisError, type AnalyzeOutputLanguage } from '@/lib/geminiAnalyzer';
 import { runHybridAnalysis } from '@/lib/hybridScorer';
 import { PdfParseError, parsePdf } from '@/lib/pdfParser';
 import { saveAnalysis } from '@/lib/supabase';
 import type { AnalyzeApiResponse, AnalyzeErrorCode } from '@/types/analysis';
 
+const CV_TEXT_MAX_CHARS = 35_000;
+
 /** Vercel Serverless / Fluid Compute için Gemini analiz zaman aşımı sınırı (saniye) */
 export const maxDuration = 60;
+
+function normalizeOutputLanguage(raw: FormDataEntryValue | null): AnalyzeOutputLanguage {
+  if (raw === 'tr' || raw === 'en' || raw === 'auto') {
+    return raw;
+  }
+  return 'auto';
+}
 
 /** Standart hata yanıtı üretir */
 function errorResponse(code: AnalyzeErrorCode, message: string, status: number): Response {
@@ -36,6 +45,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const cvEntry = formData.get('cv');
   const jdEntry = formData.get('jobDescription');
+  const outputLanguage = normalizeOutputLanguage(formData.get('outputLanguage'));
 
   // 1. CV dosya doğrulaması
   if (!(cvEntry instanceof File) || cvEntry.size === 0) {
@@ -90,12 +100,15 @@ export async function POST(request: Request): Promise<Response> {
     return errorResponse('PDF_PARSE_FAILED', 'PDF dosyası işlenirken bir hata oluştu.', 422);
   }
 
+  const cvText = parsedPdf.text.slice(0, CV_TEXT_MAX_CHARS);
+
   // 4. Hibrit puanlama (deterministik + Gemini Structured Output)
   try {
     const result = await runHybridAnalysis({
-      cvText: parsedPdf.text,
+      cvText,
       jdText: jobDescription,
       links: parsedPdf.links,
+      outputLanguage,
     });
 
     // Supabase yapılandırılmışsa sonucu kaydet; DB hatasında dahi kullanıcı yanıtını koru
@@ -108,7 +121,7 @@ export async function POST(request: Request): Promise<Response> {
       ok: true,
       data: result,
       extractedCv: {
-        text: parsedPdf.text,
+        text: cvText,
         links: parsedPdf.links,
         fileName: cvEntry.name,
       },
@@ -124,6 +137,10 @@ export async function POST(request: Request): Promise<Response> {
           'Sunucu tarafında Gemini API anahtarı yapılandırılmamış.',
           500,
         );
+      }
+
+      if (error.code === 'RATE_LIMITED') {
+        return errorResponse('RATE_LIMITED', error.message, 429);
       }
 
       return errorResponse(

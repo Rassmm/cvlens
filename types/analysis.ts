@@ -163,6 +163,7 @@ export interface AnalysisResult {
 export type AnalyzeErrorCode =
   | 'INVALID_INPUT'
   | 'PDF_PARSE_FAILED'
+  | 'RATE_LIMITED'
   | 'LLM_FAILED'
   | 'INTERNAL_ERROR';
 

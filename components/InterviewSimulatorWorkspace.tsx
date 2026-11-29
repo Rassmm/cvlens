@@ -94,8 +94,9 @@ export function InterviewSimulatorWorkspace() {
   >({});
 
   const studioRef = useRef<HTMLDivElement>(null);
+  const lastAppliedHandoffRef = useRef<string | null>(null);
 
-  // `/analyze` veya `/tailor` ekranından gelen oturum aktarımını güvenli biçimde yükle
+  // `/analyze` veya `/tailor` ekranından gelen oturum aktarımını hydration ve Activity geçişlerinde güvenli biçimde yükle
   useEffect(() => {
     let active = true;
     Promise.resolve().then(() => {
@@ -103,38 +104,61 @@ export function InterviewSimulatorWorkspace() {
       const handoff = loadTailorHandoff();
       if (!handoff) return;
 
+      const fingerprint = `${handoff.createdAt}|${handoff.fileName}|${handoff.cvText.length}|${handoff.jobDescription.length}`;
+      if (lastAppliedHandoffRef.current === fingerprint) return;
+      lastAppliedHandoffRef.current = fingerprint;
+
+      setFile(null);
+      setResult(null);
+      setActiveJobDescription('');
+      setAnswersByQuestionId({});
+      setEvaluationsByQuestionId({});
+      setError(null);
+
       if (handoff.cvText.trim()) {
         setHandoffCvText(handoff.cvText);
         setHandoffLinks(handoff.links);
         setHandoffFileName(handoff.fileName);
+      } else {
+        setHandoffCvText('');
+        setHandoffLinks([]);
+        setHandoffFileName('');
       }
-      if (handoff.jobDescription.trim()) {
-        setJobDescription(handoff.jobDescription);
-      }
-      if (handoff.keywordGaps) {
-        setPrefillGaps(handoff.keywordGaps);
-      }
-      if (handoff.confirmedSkills && handoff.confirmedSkills.length > 0) {
-        setConfirmedSkills(handoff.confirmedSkills);
-      }
+      setJobDescription(handoff.jobDescription);
+      setPrefillGaps(handoff.keywordGaps ?? null);
+      setConfirmedSkills(handoff.confirmedSkills ?? []);
     });
     return () => {
       active = false;
     };
-  }, []);
+  });
 
   const confirmedSkillKeys = useMemo(
     () => new Set(confirmedSkills.map((s) => s.toLocaleLowerCase('tr-TR'))),
     [confirmedSkills],
   );
 
+  const uniquePrefillSkills = useMemo(() => {
+    if (!prefillGaps) return [];
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const raw of [...prefillGaps.mustHave, ...prefillGaps.niceToHave]) {
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLocaleLowerCase('tr-TR');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      list.push(trimmed);
+    }
+    return list;
+  }, [prefillGaps]);
+
   // Analizden gelen eksiklerden kullanıcının onaylamadıkları "gerçek eksik" (gap_probe odağı) olur
   const missingSkills = useMemo(() => {
-    if (!prefillGaps) return [];
-    return [...prefillGaps.mustHave, ...prefillGaps.niceToHave].filter(
+    return uniquePrefillSkills.filter(
       (skill) => !confirmedSkillKeys.has(skill.toLocaleLowerCase('tr-TR')),
     );
-  }, [prefillGaps, confirmedSkillKeys]);
+  }, [uniquePrefillSkills, confirmedSkillKeys]);
 
   function toggleSkill(skill: string) {
     const trimmed = skill.trim();
@@ -206,7 +230,11 @@ export function InterviewSimulatorWorkspace() {
         });
       }
 
-      const payload = (await response.json()) as InterviewPrepApiResponse;
+      const payload = (await response.json().catch(() => null)) as InterviewPrepApiResponse | null;
+      if (!payload) {
+        setError('Sunucu yanıtı okunamadı. Lütfen tekrar deneyin.');
+        return;
+      }
       if (!payload.ok) {
         setError(payload.error.message);
         return;
@@ -229,6 +257,7 @@ export function InterviewSimulatorWorkspace() {
 
   function handleReset() {
     clearTailorHandoff();
+    lastAppliedHandoffRef.current = null;
     setFile(null);
     setHandoffCvText('');
     setHandoffLinks([]);
@@ -497,7 +526,7 @@ export function InterviewSimulatorWorkspace() {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  {[...prefillGaps.mustHave, ...prefillGaps.niceToHave].map((skill) => {
+                  {uniquePrefillSkills.map((skill) => {
                     const selected = confirmedSkillKeys.has(
                       skill.toLocaleLowerCase('tr-TR'),
                     );
@@ -557,7 +586,7 @@ export function InterviewSimulatorWorkspace() {
                   />
                 )}
                 {generating
-                  ? 'Gemini Flash mülakat oturumunu hazırlıyor...'
+                  ? 'Gemini AI mülakat oturumunu hazırlıyor...'
                   : result
                     ? 'Yeni Simülasyon Başlat'
                     : 'Mülakat Simülasyonunu Başlat'}
@@ -570,6 +599,7 @@ export function InterviewSimulatorWorkspace() {
         {result && (
           <div ref={studioRef} className="scroll-mt-20">
             <InterviewSessionStudio
+              key={result.meta.createdAt}
               result={result}
               activeJobDescription={activeJobDescription}
               answersByQuestionId={answersByQuestionId}

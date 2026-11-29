@@ -477,9 +477,10 @@ export function printInterviewPrepAsPdf(
   evaluationsByQuestionId?: Record<string, InterviewAnswerEvaluation>,
 ): void {
   const baseName = session.candidateName.trim() || session.targetRole.trim() || 'CVLens';
+  const suffix = session.language === 'en' ? 'Interview_Prep' : 'Mulakat_Hazirlik';
   printHtmlDocumentAsPdf(
     buildPrintableInterviewPrepHtml(session, answersByQuestionId, evaluationsByQuestionId),
-    `${baseName}_Mulakat_Hazirlik`,
+    `${baseName}_${suffix}`,
     'cvlens-interview-print-frame',
   );
 }

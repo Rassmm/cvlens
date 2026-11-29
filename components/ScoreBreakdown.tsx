@@ -314,7 +314,7 @@ export function ScoreBreakdown({ result }: ScoreBreakdownProps) {
                 Semantik Katman
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Gemini Flash anlamsal değerlendirme (%{semWeightPct} ağırlık)
+                Gemini AI anlamsal değerlendirme (%{semWeightPct} ağırlık)
               </p>
             </div>
             <span className="shrink-0 rounded-lg bg-indigo-50 px-3 py-1 text-sm font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">

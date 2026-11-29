@@ -6,6 +6,8 @@ export interface TechKeyword {
   aliases: string[];
   /** Büyük/küçük harf duyarlı olarak ham metinde aranacak takma adlar (ör. Go) */
   caseSensitiveAliases?: string[];
+  /** Özel derlenmiş regex kalıpları (normalize edilmiş metinde çalışır) */
+  customNormalizedPatterns?: RegExp[];
 }
 
 /**
@@ -42,7 +44,11 @@ export const TECH_KEYWORDS: TechKeyword[] = [
   { canonical: 'React Query', aliases: ['react query', 'tanstack query'] },
   { canonical: 'Tailwind CSS', aliases: ['tailwind', 'tailwindcss', 'tailwind css'] },
   { canonical: 'HTML', aliases: ['html', 'html5'] },
-  { canonical: 'CSS', aliases: ['css', 'css3'] },
+  {
+    canonical: 'CSS',
+    aliases: [],
+    customNormalizedPatterns: [/(?<![a-z0-9])(?<!tailwind\s)css3?(?![a-z0-9+#])/],
+  },
   { canonical: 'Sass', aliases: ['sass', 'scss'] },
   { canonical: 'Webpack', aliases: ['webpack'] },
   { canonical: 'Vite', aliases: ['vite'] },
@@ -88,6 +94,8 @@ export const TECH_KEYWORDS: TechKeyword[] = [
   { canonical: 'Docker', aliases: ['docker'] },
   { canonical: 'Kubernetes', aliases: ['kubernetes', 'k8s'] },
   { canonical: 'Terraform', aliases: ['terraform'] },
+  { canonical: 'Helm', aliases: ['helm'] },
+  { canonical: 'Ansible', aliases: ['ansible'] },
   { canonical: 'CI/CD', aliases: ['ci/cd', 'cicd', 'ci-cd'] },
   { canonical: 'GitHub Actions', aliases: ['github actions'] },
   { canonical: 'GitLab CI', aliases: ['gitlab ci'] },
@@ -99,6 +107,7 @@ export const TECH_KEYWORDS: TechKeyword[] = [
   { canonical: 'Serverless', aliases: ['serverless'] },
   { canonical: 'Prometheus', aliases: ['prometheus'] },
   { canonical: 'Grafana', aliases: ['grafana'] },
+  { canonical: 'OpenTelemetry', aliases: ['opentelemetry'] },
 
   // ---- Yapay Zeka / Makine Öğrenmesi ----
   { canonical: 'Machine Learning', aliases: ['machine learning', 'makine ogrenmesi'] },
@@ -108,6 +117,9 @@ export const TECH_KEYWORDS: TechKeyword[] = [
   { canonical: 'NLP', aliases: ['nlp', 'natural language processing', 'dogal dil isleme'] },
   { canonical: 'PyTorch', aliases: ['pytorch'] },
   { canonical: 'TensorFlow', aliases: ['tensorflow'] },
+  { canonical: 'CUDA', aliases: ['cuda'] },
+  { canonical: 'ONNX', aliases: ['onnx'] },
+  { canonical: 'TensorRT', aliases: ['tensorrt'] },
   { canonical: 'scikit-learn', aliases: ['scikit-learn', 'sklearn'] },
   { canonical: 'Pandas', aliases: ['pandas'] },
   { canonical: 'NumPy', aliases: ['numpy'] },

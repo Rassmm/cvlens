@@ -116,6 +116,10 @@ export function CvTailorEditor({
   );
   const educationPlaceholders =
     cv.education.reduce((sum, item) => sum + countTextPlaceholders(item.details), 0) +
+    (cv.languages ?? []).reduce(
+      (sum, item) => sum + countTextPlaceholders(item.language) + countTextPlaceholders(item.level),
+      0,
+    ) +
     cv.certifications.reduce((sum, cert) => sum + countTextPlaceholders(cert), 0);
 
   const tabs: Array<{

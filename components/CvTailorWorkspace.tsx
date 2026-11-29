@@ -112,8 +112,9 @@ export function CvTailorWorkspace() {
   const [mobilePane, setMobilePane] = useState<'editor' | 'preview'>('editor');
 
   const studioRef = useRef<HTMLDivElement>(null);
+  const lastAppliedHandoffRef = useRef<string | null>(null);
 
-  // `/analyze` sayfasından gelen oturum aktarımını hydration sonrası güvenli biçimde uygula
+  // `/analyze` sayfasından gelen oturum aktarımını hydration ve Next.js Activity geçişlerinde güvenli biçimde uygula
   useEffect(() => {
     let active = true;
     Promise.resolve().then(() => {
@@ -121,22 +122,35 @@ export function CvTailorWorkspace() {
       const handoff = loadTailorHandoff();
       if (!handoff) return;
 
+      const fingerprint = `${handoff.createdAt}|${handoff.fileName}|${handoff.cvText.length}|${handoff.jobDescription.length}`;
+      if (lastAppliedHandoffRef.current === fingerprint) return;
+      lastAppliedHandoffRef.current = fingerprint;
+
+      setFile(null);
+      setTailorResult(null);
+      setCv(null);
+      setActiveJobDescription('');
+      setPendingAiReweave(false);
+      setError(null);
+      setShowPdfWarning(false);
+
       if (handoff.cvText.trim()) {
         setHandoffCvText(handoff.cvText);
         setHandoffLinks(handoff.links);
         setHandoffFileName(handoff.fileName);
+      } else {
+        setHandoffCvText('');
+        setHandoffLinks([]);
+        setHandoffFileName('');
       }
-      if (handoff.jobDescription.trim()) {
-        setJobDescription(handoff.jobDescription);
-      }
-      if (handoff.keywordGaps) {
-        setPrefillGaps(handoff.keywordGaps);
-      }
+      setJobDescription(handoff.jobDescription);
+      setPrefillGaps(handoff.keywordGaps ?? null);
+      setConfirmedSkills(handoff.confirmedSkills ?? []);
     });
     return () => {
       active = false;
     };
-  }, []);
+  });
 
   const jdForScoring = activeJobDescription || jobDescription.trim();
 
@@ -265,7 +279,11 @@ export function CvTailorWorkspace() {
         });
       }
 
-      const payload = (await response.json()) as TailorApiResponse;
+      const payload = (await response.json().catch(() => null)) as TailorApiResponse | null;
+      if (!payload) {
+        setError('Sunucu yanıtı okunamadı. Lütfen tekrar deneyin.');
+        return;
+      }
       if (!payload.ok) {
         setError(payload.error.message);
         return;
@@ -293,6 +311,7 @@ export function CvTailorWorkspace() {
 
   function handleReset() {
     clearTailorHandoff();
+    lastAppliedHandoffRef.current = null;
     setFile(null);
     setHandoffCvText('');
     setHandoffLinks([]);
@@ -593,7 +612,7 @@ export function CvTailorWorkspace() {
                   />
                 )}
                 {tailoring
-                  ? 'Gemini Flash CV taslağını hazırlıyor...'
+                  ? 'Gemini AI CV taslağını hazırlıyor...'
                   : tailorResult
                     ? "CV'yi Yeniden Uyarla"
                     : "İlana Göre CV'yi Düzenle"}
@@ -927,7 +946,11 @@ export function CvTailorWorkspace() {
                   mobilePane === 'editor' ? 'block' : 'hidden lg:block'
                 }`}
               >
-                <CvTailorEditor cv={cv} onChange={setCv} />
+                <CvTailorEditor
+                  key={tailorResult.meta.createdAt}
+                  cv={cv}
+                  onChange={setCv}
+                />
               </div>
 
               <div

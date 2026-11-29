@@ -67,6 +67,7 @@ export interface CoverLetterResult {
 export type CoverLetterErrorCode =
   | 'INVALID_INPUT'
   | 'PDF_PARSE_FAILED'
+  | 'RATE_LIMITED'
   | 'LLM_FAILED'
   | 'INTERNAL_ERROR';
 

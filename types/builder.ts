@@ -112,7 +112,11 @@ export interface BuildCvResult extends GeminiBuildCvOutput {
   };
 }
 
-export type BuildCvErrorCode = 'INVALID_INPUT' | 'LLM_FAILED' | 'INTERNAL_ERROR';
+export type BuildCvErrorCode =
+  | 'INVALID_INPUT'
+  | 'RATE_LIMITED'
+  | 'LLM_FAILED'
+  | 'INTERNAL_ERROR';
 
 /** `/api/build-cv` standart API yanıt sözleşmesi */
 export type BuildCvApiResponse =

@@ -178,7 +178,11 @@ export function InterviewSessionStudio({
         }),
       });
 
-      const payload = (await response.json()) as EvaluateAnswerApiResponse;
+      const payload = (await response.json().catch(() => null)) as EvaluateAnswerApiResponse | null;
+      if (!payload) {
+        setEvalError('Sunucu yanıtı okunamadı. Lütfen tekrar deneyin.');
+        return;
+      }
       if (!payload.ok) {
         setEvalError(payload.error.message);
         return;

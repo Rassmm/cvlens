@@ -110,6 +110,7 @@ export interface TailorResult {
 export type TailorErrorCode =
   | 'INVALID_INPUT'
   | 'PDF_PARSE_FAILED'
+  | 'RATE_LIMITED'
   | 'LLM_FAILED'
   | 'INTERNAL_ERROR';
 

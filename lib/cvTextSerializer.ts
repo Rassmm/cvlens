@@ -401,7 +401,8 @@ export function buildPrintableCvHtml(
 ): string {
   const isModern = template === 'modern';
   const labels = SECTION_LABELS_BY_LANG[doc.language] ?? SECTION_LABELS_BY_LANG.tr;
-  const fullName = escapeHtml(doc.contact.fullName.trim() || 'Özgeçmiş');
+  const fallbackName = doc.language === 'en' ? 'Resume' : 'Özgeçmiş';
+  const fullName = escapeHtml(doc.contact.fullName.trim() || fallbackName);
   const headline = doc.contact.headline.trim()
     ? `<p class="headline">${escapeHtml(doc.contact.headline.trim())}</p>`
     : '';
